@@ -30,6 +30,8 @@ header .m{color:#c5d4e8}
 #next b{font-size:clamp(56px,14vw,92px);line-height:.95;font-weight:700;color:#ffb08d;grid-row:span 3;text-align:center}
 #next b i{display:block;font:600 16px/1.3 Barlow,Arial;color:#c5d4e8}
 #next strong{font-size:clamp(23px,4.6vw,34px);line-height:1.1}
+#fikir{display:inline-flex;align-items:center;gap:8px;background:#ffb08d;color:#12305a;border:0;padding:8px 18px 8px 14px;border-radius:23px;font-size:17px;margin-bottom:18px}
+#fikir svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}#fk[hidden]{display:none}
 #vr{display:flex;gap:16px;align-items:center;margin-top:20px}
 #volt{flex:none;width:96px;padding:0;background:none;border:0}#volt svg{display:block;width:100%}
 #say{position:relative;margin:0;background:#fff;color:#14253a;padding:12px 16px;border-radius:12px;font-weight:500;max-width:46ch}
@@ -46,6 +48,13 @@ nav a{flex:none;padding:14px 12px;font-weight:600;text-decoration:none}nav a:hov
 <header><div class="w">
 <div class="m">Aksaray Üniversitesi Ortaköy MYO, Elektronik ve Otomasyon Bölümü</div>
 <h1>Öğrenci bilgi sayfası</h1>
+<button type="button" id="fikir" aria-expanded="false" aria-controls="fk"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-4 10.500c1 1 1 2 1 2.500h6c0-.5 0-1.500 1-2.500A6 6 0 0 0 12 3z"/></svg>Bir fikrim var</button>
+<form id="fk" hidden><p>Proje, etkinlik ya da bölümle ilgili öneri olabilir. Kısaca yazın, e-postayla bölüm başkanı Öğr. Gör. Hasan Yaşar'a gönderin.</p>
+<div class="f2"><label for="f-ad">Adınız<input id="f-ad" autocomplete="name" maxlength="80"></label><label for="f-ba">Fikrin kısa adı<input id="f-ba" maxlength="80" placeholder="Örneğin: akıllı sera, robot yarışması"></label></div>
+<label for="f-fi">Fikriniz<textarea id="f-fi" rows="4" maxlength="900" placeholder="Ne yapmak istiyorsunuz? Neye ihtiyacınız var?"></textarea></label>
+<div class="f3"><a id="f-ma" href="#fikir">E-posta uygulamasıyla gönder</a><a id="f-gm" href="#fikir" target="_blank" rel="noopener">Gmail ile gönder</a><button type="button" id="f-ko">Metni kopyala</button></div>
+<p id="f-no" aria-live="polite">Düğmeler e-postanızı hazır metinle açar, göndermeyi orada siz tamamlarsınız.</p>
+<p>Açılmazsa metni kopyalayıp şu adrese gönderin: <span id="f-ad2">hasan.yasar@aksaray.edu.tr</span></p></form>
 <div id="cls" role="group" aria-label="Sınıfınızı seçin"></div>
 <div id="next" aria-live="polite"></div>
 <div id="vr"><button id="volt" aria-label="Volt'a dokun, yeni bir söz söylesin"><svg viewBox="0 0 120 130" aria-hidden="true">
@@ -108,18 +117,14 @@ table{width:100%;border-collapse:collapse;font-size:16px}th,td{text-align:left;p
 #pl article{background:var(--soft);border-radius:10px;padding:16px;display:flex;flex-direction:column;gap:6px;line-height:1.4}#pl article[hidden]{display:none}
 #pl b{font-size:19px;line-height:1.2}#pl a{font-weight:600;padding:8px 0;margin-right:18px;display:inline-block}#pl .k{color:var(--acc);font-weight:600;font-size:15px}#pl div{margin-top:auto}
 #pm{margin-top:12px;background:var(--bg);color:var(--ink);border:1px solid var(--line);padding:8px 16px}#pm[hidden]{display:none}
-#fk{background:var(--head);color:#fff;border-radius:10px;padding:18px;margin-top:20px}#fk b{font-size:21px}#fk label{display:block;font-weight:600;margin-top:12px}
+#fk{background:#1c4275;color:#fff;border-radius:10px;padding:6px 18px 12px;margin:0 0 20px;max-width:760px}
+#fc{background:var(--head);color:#fff;border-radius:10px;padding:18px;margin-top:20px}#fc b{font-size:21px}#fc button{background:#ffb08d;color:#12305a;border:0;padding:8px 18px;border-radius:23px}#fk label{display:block;font-weight:600;margin-top:12px}
 #fk input,#fk textarea{display:block;width:100%;font:400 17px/1.45 Barlow,Arial,sans-serif;padding:11px 12px;margin-top:5px;border:0;border-radius:8px;background:#fff;color:#14253a;color-scheme:light}#fk textarea{resize:vertical}
 #fk ::placeholder{color:#66758a}.f2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:0 14px}.f3{display:flex;flex-wrap:wrap;gap:10px;margin:16px 0 10px}
 .f3 a,.f3 button{display:flex;align-items:center;min-height:46px;padding:10px 16px;border-radius:8px;font-weight:600;font-size:16px;text-decoration:none;background:transparent;color:#fff;border:1.5px solid #7f9cc2}#f-ma{background:#fff;color:#12305a}#f-ad2{overflow-wrap:anywhere;user-select:all;font-weight:600}
 </style>
 <section id="proje"><h2>Projeler ve etkinlikler</h2><div id="pf" role="group" aria-label="Tür seçin"></div><div id="pl"></div><button id="pm">Hepsini göster</button>
-<form id="fk"><b>Proje fikriniz mi var?</b><p>Kısaca yazın, e-postayla bölüm başkanı Öğr. Gör. Hasan Yaşar'a gönderin. TÜBİTAK 2209-A gibi öğrenci desteklerine birlikte bakabilirsiniz.</p>
-<div class="f2"><label for="f-ad">Adınız<input id="f-ad" autocomplete="name" maxlength="80"></label><label for="f-ba">Fikrin kısa adı<input id="f-ba" maxlength="80" placeholder="Örneğin: akıllı sera"></label></div>
-<label for="f-fi">Fikriniz<textarea id="f-fi" rows="4" maxlength="900" placeholder="Hangi sorunu çözecek? Nasıl çalışacak? Neye ihtiyacınız var?"></textarea></label>
-<div class="f3"><a id="f-ma" href="#proje">E-posta uygulamasıyla gönder</a><a id="f-gm" href="#proje" target="_blank" rel="noopener">Gmail ile gönder</a><button type="button" id="f-ko">Metni kopyala</button></div>
-<p id="f-no" aria-live="polite">Düğmeler e-postanızı hazır metinle açar, göndermeyi orada siz tamamlarsınız.</p>
-<p>Açılmazsa metni kopyalayıp şu adrese gönderin: <span id="f-ad2">hasan.yasar@aksaray.edu.tr</span></p></form></section>
+<div id="fc"><b>Proje fikriniz mi var?</b><p>TÜBİTAK 2209-A gibi öğrenci desteklerine birlikte bakabiliriz.</p><button type="button" id="f-alt">Fikrimi yaz</button></div></section>
 <style>
 .st{display:flex;gap:12px;padding:12px 0;border-bottom:1px solid var(--line);cursor:pointer;max-width:760px}
 .st input{flex:none;width:24px;height:24px;margin:1px 0 0;accent-color:var(--acc)}.st:has(:checked) span{color:var(--mut);text-decoration:line-through}
@@ -261,15 +266,19 @@ const pshow=()=>{let c=0;$$('#pl article').forEach(a=>{const m=pk==='Tümü'||a.
 $('#pf').onclick=e=>{if(e.target.dataset.k){pk=e.target.dataset.k;pshow()}};$('#pm').onclick=()=>{all=true;pshow()};
 // Fikir formu: metni e-postaya hazırlar, sayfa hiçbir yere kayıt göndermez
 const TO='hasan.yasar@aksaray.edu.tr',FF=['f-ad','f-ba','f-fi'],fv=i=>$('#'+i).value.trim();
-const msg=()=>[`Hocam merhaba,`,'',`Bir proje fikrim var${fv('f-ba')?': '+fv('f-ba'):'.'}`,'',fv('f-fi'),'',`Ad: ${fv('f-ad')||'-'}`,`Sınıf: ${C[cur].n}`].join('\r\n');
-const fup=()=>{const q=encodeURIComponent('Proje fikri'+(fv('f-ba')?': '+fv('f-ba'):'')),b=encodeURIComponent(msg()),ok=fv('f-fi').length>9;
- $('#f-ma').href=ok?`mailto:${TO}?subject=${q}&body=${b}`:'#proje';$('#f-gm').href=ok?`https://mail.google.com/mail/?view=cm&fs=1&to=${TO}&su=${q}&body=${b}`:'#proje';
+const msg=()=>[`Hocam merhaba,`,'',`Bir fikrim var${fv('f-ba')?': '+fv('f-ba'):'.'}`,'',fv('f-fi'),'',`Ad: ${fv('f-ad')||'-'}`,`Sınıf: ${C[cur].n}`].join('\r\n');
+const fup=()=>{const q=encodeURIComponent('Öğrenci fikri'+(fv('f-ba')?': '+fv('f-ba'):'')),b=encodeURIComponent(msg()),ok=fv('f-fi').length>9;
+ $('#f-ma').href=ok?`mailto:${TO}?subject=${q}&body=${b}`:'#fikir';$('#f-gm').href=ok?`https://mail.google.com/mail/?view=cm&fs=1&to=${TO}&su=${q}&body=${b}`:'#fikir';
  try{sessionStorage.setItem('eob-fikir',JSON.stringify(FF.map(i=>$('#'+i).value)))}catch(e){}};
 try{(JSON.parse(sessionStorage.getItem('eob-fikir'))||[]).forEach((v,i)=>$('#'+FF[i]).value=v)}catch(e){}
 const need=e=>{fup();if(fv('f-fi').length>9)return false;e.preventDefault();$('#f-no').textContent='Önce fikrinizi bir iki cümleyle yazın.';$('#f-fi').focus();return true};
 $('#fk').oninput=fup;$('#fk').onsubmit=e=>e.preventDefault();
 $('#f-ma').onclick=$('#f-gm').onclick=e=>{if(!need(e))$('#f-no').textContent='E-postanız açıldıysa gönder düğmesine basmayı unutmayın.'};
 $('#f-ko').onclick=async e=>{if(need(e))return;try{await navigator.clipboard.writeText(msg());$('#f-no').textContent='Metin kopyalandı. E-postanıza yapıştırıp aşağıdaki adrese gönderin.'}catch(x){$('#f-no').textContent='Kopyalanamadı. Metni kutudan seçip kopyalayın.'}};
+const fac=v=>{$('#fk').hidden=!v;$('#fikir').setAttribute('aria-expanded',v)};
+$('#fikir').onclick=()=>{const v=$('#fk').hidden;fac(v);if(v)$('#f-ad').focus({preventScroll:true})};
+$('#f-alt').onclick=()=>{fac(true);$('#fikir').scrollIntoView();$('#f-ad').focus({preventScroll:true})};
+if(fv('f-fi'))fac(true);
 fup();pshow();draw();pr();say();ask();setInterval(()=>{if(!document.activeElement?.closest('#cls,#dn'))draw()},6e4);
 }
 </script></body></html>

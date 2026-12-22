@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Öğrenci bilgi sayfası</title>
+<meta name="claude:search" content="Elektronik ve Otomasyon Bölümü öğrencileri için telefonda açılan bilgi sayfası. Öğrenci sınıfını seçer; haftalık ders programını, final sınavlarını, sıradaki sınavı, bölümün projelerini, teknik gezilerini ve etkinliklerini, sınıf danışmanını, hocaların görüşme saatlerini ve telefonlarını, staj adımlarını ve sık kullanılan bağlantıları görür. Konuşan küçük robot Volt, final pili ve günün teknik sorusu sayfaya biraz eğlence katar. Lacivert başlıklı, bakır vurgulu ders ve sınav takvimi.">
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0c1826);--ink:light-dark(#14253a,#e9eff6);--mut:light-dark(#51617a,#a5b4c8);--soft:light-dark(#edf2f8,#15273c);--line:light-dark(#cdd8e5,#2b415c);--head:light-dark(#12305a,#0f2849);--acc:light-dark(#b8431a,#ff9468)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:68px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 Barlow,Arial,sans-serif;overflow-x:clip}
+.w{max-width:1120px;margin:auto;padding-inline:max(16px,4vw)}
+h1{font-size:clamp(32px,6vw,46px);line-height:1.05;margin:4px 0 20px;font-weight:700}
+h2{font-size:28px;line-height:1.1;margin:0 0 16px}h3{font-size:19px;margin:28px 0 8px}
+p{margin:8px 0;max-width:68ch}a{color:inherit}small,.m{color:var(--mut);font-size:15px}
+section{padding-block:36px;border-top:1px solid var(--line)}
+button,.b{font:600 16px/1.2 Barlow,Arial,sans-serif;min-height:46px;border-radius:8px;cursor:pointer}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.b{display:flex;align-items:center;padding:11px 14px;border:1px solid var(--line);text-decoration:none;background:var(--bg)}.b:hover{background:var(--soft)}
+.g{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:10px;margin-top:12px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style></head><body>
+<style>
+header{background:var(--head);color:#fff;padding-block:24px 28px}
+header .m{color:#c5d4e8}
+#cls{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+#cls button{background:transparent;color:#fff;border:1.5px solid #7f9cc2;padding:8px}
+#cls button[aria-pressed=true]{background:#fff;color:#12305a;border-color:#fff}
+#next{margin-top:22px;display:grid;grid-template-columns:auto 1fr;gap:4px 20px;align-items:center}
+#next b{font-size:clamp(56px,14vw,92px);line-height:.95;font-weight:700;color:#ffb08d;grid-row:span 3;text-align:center}
+#next b i{display:block;font:600 16px/1.3 Barlow,Arial;color:#c5d4e8}
+#next strong{font-size:clamp(23px,4.6vw,34px);line-height:1.1}
+#vr{display:flex;gap:16px;align-items:center;margin-top:20px}
+#volt{flex:none;width:96px;padding:0;background:none;border:0}#volt svg{display:block;width:100%}
+#say{position:relative;margin:0;background:#fff;color:#14253a;padding:12px 16px;border-radius:12px;font-weight:500;max-width:46ch}
+#say::before{content:"";position:absolute;left:-8px;top:calc(50% - 8px);border:8px solid transparent;border-left:0;border-right-color:#fff}
+.arm{transform-origin:100px 88px}.eye{transform-origin:60px 48px;animation:bl 5s infinite}.led{animation:ld 2s infinite}
+.hi .arm{animation:wv .35s 4 alternate}.hi svg{animation:hp .35s 2 alternate}
+@keyframes bl{0%,95%,100%{transform:none}97%{transform:scaleY(.1)}}@keyframes ld{50%{opacity:.35}}@keyframes wv{to{transform:rotate(22deg)}}@keyframes hp{to{transform:translateY(-7px)}}
+.cf{position:fixed;z-index:9;width:9px;height:14px;pointer-events:none}
+@media(max-width:600px){#cls{grid-template-columns:1fr 1fr}#volt{width:82px}}
+nav{position:sticky;top:0;z-index:2;background:var(--bg);border-bottom:1px solid var(--line)}
+nav div{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none}
+nav a{flex:none;padding:14px 12px;font-weight:600;text-decoration:none}nav a:hover{color:var(--acc)}
+</style>
+<header><div class="w">
+<div class="m">Aksaray Üniversitesi Ortaköy MYO, Elektronik ve Otomasyon Bölümü</div>
+<h1>Öğrenci bilgi sayfası</h1>
+<div id="cls" role="group" aria-label="Sınıfınızı seçin"></div>
+<div id="next" aria-live="polite"></div>
+<div id="vr"><button id="volt" aria-label="Volt'a dokun, yeni bir söz söylesin"><svg viewBox="0 0 120 130" aria-hidden="true">
+<g class="arm"><path d="M100 88q14-6 12-26" fill="none" stroke="#8fa9c9" stroke-width="8" stroke-linecap="round"/><circle cx="112" cy="58" r="8" fill="#ffb08d"/></g>
+<path d="M20 88q-12 8-10 22" fill="none" stroke="#8fa9c9" stroke-width="8" stroke-linecap="round"/><circle cx="10" cy="112" r="8" fill="#ffb08d"/>
+<path d="M60 26V12" stroke="#8fa9c9" stroke-width="5"/><circle class="led" cx="60" cy="9" r="7" fill="#ffb08d"/>
+<rect x="26" y="78" width="68" height="46" rx="12" fill="#c9d8ea"/><path d="M26 108h68v4a12 12 0 0 1-12 12H38a12 12 0 0 1-12-12z" fill="#a9bdd6"/>
+<path d="M64 84 50 102h9l-3 15 15-20h-9z" fill="#b8431a"/>
+<rect x="14" y="24" width="92" height="52" rx="16" fill="#e6eef8"/><rect x="24" y="34" width="72" height="32" rx="10" fill="#0a1c35"/>
+<g class="eye" fill="#8ff0ff"><circle cx="44" cy="48" r="6"/><circle cx="76" cy="48" r="6"/></g><path d="M52 57q8 6 16 0" fill="none" stroke="#8ff0ff" stroke-width="3" stroke-linecap="round"/></svg></button>
+<p id="say" aria-live="polite"></p></div>
+</div></header>
+<nav aria-label="Bölümler"><div class="w"><a href="#sinav">Sınavlar</a><a href="#ders">Dersler</a><a href="#hoca">Hocalar</a><a href="#duyuru">Duyurular</a><a href="#proje">Projeler</a><a href="#staj">Staj</a><a href="#soru">Günün sorusu</a><a href="#link">Bağlantılar</a></div></nav>
+<main class="w">
+<style>
+section:first-of-type{border:0}
+#pil{display:flex;align-items:center;gap:12px;margin-bottom:12px;flex-wrap:wrap}
+#pil div{display:flex;gap:3px;padding:4px;border:3px solid var(--ink);border-radius:8px;position:relative;margin-right:8px}
+#pil div::after{content:"";position:absolute;right:-9px;top:25%;width:6px;height:50%;background:var(--ink);border-radius:0 3px 3px 0}
+#pil i{width:12px;height:22px;border-radius:2px;background:var(--soft)}#pil i.f{background:var(--acc)}
+.ex{display:grid;grid-template-columns:86px 66px 1fr;gap:2px 14px;padding:13px 0;border-bottom:1px solid var(--line);align-items:start}
+.ex time{font-weight:600;line-height:1.25}.ex time small{display:block;font-weight:400}
+.ex .h{font-weight:700;font-size:21px;line-height:1.2}
+.ex .r{font-weight:600;color:var(--acc)}
+.ex.past{opacity:.6}.ex.nx{background:var(--soft);margin-inline:-12px;padding-inline:12px;border-radius:8px}
+table{width:100%;border-collapse:collapse;font-size:16px}th,td{text-align:left;padding:10px 8px 10px 0;border-bottom:1px solid var(--line);vertical-align:top}
+@media(max-width:600px){table{font-size:15px}.ex{grid-template-columns:74px 56px 1fr;gap:2px 10px}}
+</style>
+<section id="sinav"><h2>Güz finalleri: <span class="cn"></span></h2>
+<div id="pil"></div><div id="exl"></div>
+<p class="m">TRS: Teknik Resim Salonu, LAB: Bilgisayar Laboratuvarı. Sınava öğrenci kimlik kartınızla, saatinden önce gelin. Program değişirse resmî PDF ve bölüm duyurusu geçerlidir.</p>
+<div class="g"><a class="b" id="expdf" target="_blank" rel="noopener">Resmî final programı (PDF)</a></div>
+<h3>2026-2027 sınav dönemleri</h3>
+<table><thead><tr><th>Sınav</th><th>Güz</th><th>Bahar</th></tr></thead><tbody>
+<tr><td>Vize</td><td>31 Ekim - 8 Kasım</td><td>20 - 28 Mart</td></tr>
+<tr><td>Final</td><td>28 Aralık - 8 Ocak</td><td>25 Mayıs - 4 Haziran</td></tr>
+<tr><td>Bütünleme</td><td>15 - 20 Ocak</td><td>11 - 16 Haziran</td></tr>
+<tr><td>Tek ders</td><td>27 Ocak<br><small>son başvuru 26 Ocak</small></td><td>23 Haziran<br><small>son başvuru 22 Haziran</small></td></tr></tbody></table>
+</section>
+<style>
+#dn{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin-bottom:14px}
+#dn button{background:var(--soft);color:var(--ink);border:0;padding:0}#dn button[aria-pressed=true]{background:var(--head);color:#fff}
+#dl{display:grid;grid-template-columns:repeat(5,1fr);gap:12px}#dl h3{margin:0 0 8px}
+.c{background:var(--soft);border-radius:8px;padding:12px;margin-bottom:8px;line-height:1.35}.c b{display:block}.c .r{color:var(--acc);font-weight:600}
+@media(min-width:861px){#dn{display:none}}
+@media(max-width:860px){#dl{display:block}#dl>div:not(.on),#dl h3{display:none}}
+</style>
+<section id="ders"><h2>Haftalık ders programı: <span class="cn"></span></h2>
+<p class="m" id="dnote"></p>
+<div id="dn" role="group" aria-label="Gün seçin"></div><div id="dl"></div>
+<div class="g"><a class="b" id="dpdf" target="_blank" rel="noopener">Resmî ders programı (PDF)</a></div></section>
+<style>.h1{padding:14px 0;border-bottom:1px solid var(--line);display:grid;grid-template-columns:1fr auto;gap:4px 16px;align-items:center}#dan{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:12px}#dan div{background:var(--head);color:#c5d4e8;padding:14px;border-radius:8px}#dan b{display:block;color:#fff;font-size:21px;line-height:1.2}@media(max-width:600px){.h1{grid-template-columns:1fr!important}.h1 .b{justify-self:start;margin-top:6px}}.h1 .b{white-space:nowrap}.h1 a:not(.b){overflow-wrap:anywhere}</style>
+<section id="hoca"><h2>Hocalara ulaşın</h2><div id="dan"></div><div id="hl"></div>
+<p class="m">Ders kaydı, ders seçimi, staj, işyeri eğitimi ve mezuniyet işlemleri için sınıf danışmanınıza başvurun.</p></section>
+<section id="duyuru"><h2>Duyurular</h2><div class="g" id="du"></div></section>
+<style>
+#pf{display:flex;gap:8px;overflow-x:auto;padding:4px;margin:0 -4px 8px;scrollbar-width:none}
+#pf button{flex:none;background:var(--soft);color:var(--ink);border:0;padding:8px 16px;border-radius:23px}#pf button[aria-pressed=true]{background:var(--head);color:#fff}
+#pl{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,310px),1fr));gap:12px}
+#pl article{background:var(--soft);border-radius:10px;padding:16px;display:flex;flex-direction:column;gap:6px;line-height:1.4}#pl article[hidden]{display:none}
+#pl b{font-size:19px;line-height:1.2}#pl a{font-weight:600;padding:8px 0;margin-right:18px;display:inline-block}#pl .k{color:var(--acc);font-weight:600;font-size:15px}#pl div{margin-top:auto}
+#pm{margin-top:12px;background:var(--bg);color:var(--ink);border:1px solid var(--line);padding:8px 16px}#pm[hidden]{display:none}
+#fk{background:var(--head);color:#fff;border-radius:10px;padding:18px;margin-top:20px}#fk b{font-size:21px}#fk label{display:block;font-weight:600;margin-top:12px}
+#fk input,#fk textarea{display:block;width:100%;font:400 17px/1.45 Barlow,Arial,sans-serif;padding:11px 12px;margin-top:5px;border:0;border-radius:8px;background:#fff;color:#14253a;color-scheme:light}#fk textarea{resize:vertical}
+#fk ::placeholder{color:#66758a}.f2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:0 14px}.f3{display:flex;flex-wrap:wrap;gap:10px;margin:16px 0 10px}
+.f3 a,.f3 button{display:flex;align-items:center;min-height:46px;padding:10px 16px;border-radius:8px;font-weight:600;font-size:16px;text-decoration:none;background:transparent;color:#fff;border:1.5px solid #7f9cc2}#f-ma{background:#fff;color:#12305a}#f-ad2{overflow-wrap:anywhere;user-select:all;font-weight:600}
+</style>
+<section id="proje"><h2>Projeler ve etkinlikler</h2><div id="pf" role="group" aria-label="Tür seçin"></div><div id="pl"></div><button id="pm">Hepsini göster</button>
+<form id="fk"><b>Proje fikriniz mi var?</b><p>Kısaca yazın, e-postayla bölüm başkanı Öğr. Gör. Hasan Yaşar'a gönderin. TÜBİTAK 2209-A gibi öğrenci desteklerine birlikte bakabilirsiniz.</p>
+<div class="f2"><label for="f-ad">Adınız<input id="f-ad" autocomplete="name" maxlength="80"></label><label for="f-ba">Fikrin kısa adı<input id="f-ba" maxlength="80" placeholder="Örneğin: akıllı sera"></label></div>
+<label for="f-fi">Fikriniz<textarea id="f-fi" rows="4" maxlength="900" placeholder="Hangi sorunu çözecek? Nasıl çalışacak? Neye ihtiyacınız var?"></textarea></label>
+<div class="f3"><a id="f-ma" href="#proje">E-posta uygulamasıyla gönder</a><a id="f-gm" href="#proje" target="_blank" rel="noopener">Gmail ile gönder</a><button type="button" id="f-ko">Metni kopyala</button></div>
+<p id="f-no" aria-live="polite">Düğmeler e-postanızı hazır metinle açar, göndermeyi orada siz tamamlarsınız.</p>
+<p>Açılmazsa metni kopyalayıp şu adrese gönderin: <span id="f-ad2">hasan.yasar@aksaray.edu.tr</span></p></form></section>
+<style>
+.st{display:flex;gap:12px;padding:12px 0;border-bottom:1px solid var(--line);cursor:pointer;max-width:760px}
+.st input{flex:none;width:24px;height:24px;margin:1px 0 0;accent-color:var(--acc)}.st:has(:checked) span{color:var(--mut);text-decoration:line-through}
+#bar{height:10px;border-radius:5px;background:var(--soft);max-width:760px;overflow:hidden}#bar i{display:block;height:100%;background:var(--acc);transition:width .2s}
+</style>
+<section id="staj"><h2>Staj adımları</h2><p id="sp"></p><div id="bar"><i></i></div><div id="sl"></div>
+<p><b>SGK girişiniz yapılmadan staja başlamayın.</b> Notunuzun sisteme girilmesi için staj dersine kayıtlı olmanız gerekir.</p>
+<p class="m">İşaretleriniz yalnızca bu telefonda saklanır, bölüme iletilmez.</p>
+<div class="g"><a class="b" target="_blank" rel="noopener" href="https://eob.aksaray.edu.tr/staj-islemleri-hakkinda-duyuru">Staj duyurusu ve ayrıntılar</a></div>
+<h3>İşletmede mesleki eğitim (ortak eğitim)</h3>
+<p>Başvuru ve işlemler ortak eğitim sistemi üzerinden yapılır. Anlaşmalı işletme sayısı sınırlı olduğu için kendi işletmenizi bulmanız önerilir. Bölüm başkanlığından destek alabilirsiniz.</p>
+<div class="g"><a class="b" target="_blank" rel="noopener" href="https://ortakegitim.aksaray.edu.tr">Ortak eğitim sistemi</a><a class="b" target="_blank" rel="noopener" href="https://eob.aksaray.edu.tr/ortak-egitim-isletmede-mesleki-egitim-basvurulari-hakkinda-duyuru">Şartlar, süreç ve yönerge</a></div></section>
+<style>#qo{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:10px;margin:14px 0}
+#qo button{background:var(--soft);color:var(--ink);border:2px solid transparent;padding:10px 14px;text-align:left}
+#qo .ok{border-color:var(--acc);background:var(--head);color:#fff}#qo .no{text-decoration:line-through;opacity:.65}
+#qq{font-size:22px;font-weight:600;line-height:1.25}#qn{background:var(--bg);color:var(--ink);border:1px solid var(--line);padding:8px 16px}</style>
+<section id="soru"><h2>Günün sorusu</h2><p class="m">Nota etkisi yok, keyfine çözün.</p><p id="qq"></p><div id="qo"></div><p id="qf" aria-live="polite"></p><button id="qn">Başka soru</button></section>
+<section id="link"><h2>Sık kullanılan bağlantılar</h2><div class="g" id="ll"></div></section>
+</main>
+<script>
+{
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)],B='https://eob.aksaray.edu.tr/';
+const get=k=>{try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}},put=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
+// Ders saatleri: 1-9. ders
+const S=['','09:00','10:00','11:00','13:00','14:00','15:00','16:00','17:00','18:00'],F=['','09:50','10:50','11:50','13:50','14:50','15:50','16:50','17:35','18:35'];
+const D=['Pazartesi','Salı','Çarşamba','Perşembe','Cuma'],K=['Pzt','Sal','Çar','Per','Cum'];
+const HY='Hasan Yaşar',AI='Adem İğde',AK='Alirıza Karataş',MD='Mehmet Can Demir',OD='Dr. Onur Doğan',AY='Adnan Yeşilyurt',FA='Dr. Fahri Akbaş',HO='Dr. Hakan Özdemir',TB='Türkan Boran';
+const at=[8,8,'Atatürk İlkeleri ve İnkılap Tarihi I',FA,'ASUZEM'],td=[8,8,'Türk Dili I',HO,'ASUZEM'],yd=[8,9,'Yabancı Dil I','UZEM Yabancı Dil','ASUZEM'];
+// ders: gün başına [ilk ders, son ders, ad, hoca, yer]; sinav: [tarih, saat, kod, ad, hoca, salon]
+const C={
+m1:{n:'Mekatronik 1',p:'715ca56e-5afa-473d-8a6d-13e81464744a',x:'c57bd36a-528d-4295-a4bd-6936092c4052',d:[
+[[4,5,'Temel Bilgisayar Bilimleri',AI,'LAB2'],[6,7,'Doğru Akım Devre Analizi',AK,'D-201']],
+[[2,3,'Genel Matematik',AY,'D-103'],[4,5,'Doğru Akım Devre Analizi',AK,'D-102'],at],
+[[2,3,'Ölçme Teknikleri',AI,'D-103'],[4,5,'Genel Matematik',AY,'D-103'],[6,7,'Teknolojinin Bilimsel İlkeleri',AI,'D-302'],td],
+[],
+[[1,2,'Teknik Resim',HY,'TRS'],[3,3,'Ölçme Teknikleri',AI,'D-305'],[5,5,'Ölçme Teknikleri',AI,'D-305'],[6,7,'Mekatroniğin Temelleri',AI,'D-102'],yd]],
+e:[['2026-12-28','12:00','MKT 121','Teknik Resim',HY,'TRS, D301'],['2026-12-28','14:00','TDİ 195','Türk Dili I',HO,'D104, D105'],['2026-12-29','11:00','AİT 191','Atatürk İlkeleri ve İnkılap Tarihi I',FA,'D302, D303'],['2026-12-30','11:00','İNG 185','Yabancı Dil I',TB,'D103, D104'],['2026-12-31','10:00','MKT 117','Mekatroniğin Temelleri',AI,'D301, D302'],['2026-12-31','15:00','MKT 113','Doğru Akım Devre Analizi',AK,'TRS, D301'],['2027-01-04','10:00','BİL 181','Temel Bilgisayar Bilimleri',AI,'D101, D102'],['2027-01-05','15:00','MKT 111','Ölçme Teknikleri',AI,'TRS, D301'],['2027-01-06','10:00','MKT 101','Genel Matematik',AY,'D304, D305'],['2027-01-07','14:00','MKT 103','Teknolojinin Bilimsel İlkeleri',AI,'D302, D303']]},
+m2:{n:'Mekatronik 2',p:'a0262040-dc57-4c57-bd18-88c863daaa66',x:'75d3e494-68ff-4f70-91f9-d59712c72df6',d:[
+[[1,3,'Sayısal Elektronik',AK,'D-105'],[4,5,'İnsansız Araç Teknolojileri',OD,'ELT LAB']],
+[[1,1,'Sosyal ve Kültürel Etkinlikler',HY,'D-102'],[2,3,'Hidrolik ve Pnömatik',HY,'D-304'],[4,5,'Kumanda Sistemleri ve PLC',MD,'ELT LAB'],[6,7,'Bilgisayar Destekli Tasarım',HY,'LAB3']],
+[[2,3,'Staj Değerlendirme',HY,'D-107'],[4,5,'Programlamaya Giriş',MD,'D-306'],[6,7,'Mikro İşlemciler/Mikro Denetleyiciler',MD,'D-104']],
+[[1,1,'Sosyal ve Kültürel Etkinlikler',HY,'D-201'],[2,3,'Mikro İşlemciler/Mikro Denetleyiciler',MD,'D-103'],[4,5,'Makine Bilimi ve Elemanları',HY,'D-104'],[6,7,'Bilgisayar Destekli Tasarım',HY,'LAB3']],
+[[1,3,'Kumanda Sistemleri ve PLC',MD,'ELT LAB'],[5,7,'CNC Teknolojileri',HY,'Makine Atölyesi']]],
+e:[['2026-12-28','10:00','MKT 277','Hidrolik ve Pnömatik',HY,'D303'],['2026-12-29','14:00','MKT 273','CNC Teknolojileri',HY,'D101'],['2026-12-30','13:00','MKT 269','Sosyal ve Kültürel Etkinlikler',HY,'D102'],['2026-12-30','15:00','MKT 245','Staj Değerlendirme',HY,'D104'],['2026-12-31','13:00','MKT 253','Sayısal Elektronik',AK,'D102'],['2027-01-04','12:00','MKT 235','Bilgisayar Destekli Tasarım',HY,'LAB-3'],['2027-01-05','11:00','MKT 207','Makine Bilimi ve Elemanları',HY,'D107'],['2027-01-05','13:00','MKT 263','Kumanda Sistemleri ve PLC',MD,'D101'],['2027-01-06','14:00','MKT 275','Programlamaya Giriş',MD,'TRS'],['2027-01-07','12:00','MKT 221','Mikro İşlemciler/Mikro Denetleyiciler',MD,'D104']]},
+e1:{n:'Elektronik 1',p:'9b7dcf4e-0ca9-4334-97aa-d9687442a591',x:'d4830bfa-7d47-4c98-b0f7-6057cbbe2e1f',d:[
+[[4,5,'Doğru Akım Devre Analizi',AK,'D-105'],[6,7,'Temel Bilgisayar Bilimleri',AI,'LAB2']],
+[[2,3,'Sayısal Elektronik',AK,'D-303'],[4,5,'Ölçme Teknikleri',AI,'D-103'],[6,7,'Doğru Akım Devre Analizi',AK,'D-304'],at],
+[[2,3,'Sayısal Elektronik',AK,'D-102'],[4,5,'Ölçme Teknikleri',AI,'D-203'],[6,7,'Genel Matematik',AY,'D-202'],td],
+[[2,3,'Teknik Resim',HY,'TRS'],[4,5,'Genel Matematik',AY,'D-203']],
+[[1,2,'Teknolojinin Bilimsel İlkeleri',AI,'D-106'],yd]],
+e:[['2026-12-28','14:00','TDİ 195','Türk Dili I',HO,'D103'],['2026-12-29','11:00','AİT 191','Atatürk İlkeleri ve İnkılap Tarihi I',FA,'D304'],['2026-12-30','11:00','İNG 185','Yabancı Dil I',TB,'D105'],['2026-12-31','13:00','ELT 109','Sayısal Elektronik',AK,'D101'],['2027-01-04','10:00','BİL 181','Temel Bilgisayar Bilimleri',AI,'D105'],['2027-01-04','15:00','ELT 111','Teknik Resim',HY,'TRS'],['2027-01-05','11:00','ELT 107','Doğru Akım Devre Analizi',AK,'D101'],['2027-01-05','15:00','ELT 105','Ölçme Teknikleri',AI,'D306'],['2027-01-06','10:00','ELT 101','Genel Matematik',AY,'D306'],['2027-01-07','14:00','ELT 103','Teknolojinin Bilimsel İlkeleri',AI,'TRS']]},
+e2:{n:'Elektronik 2',p:'6b015016-2f47-4092-9f8c-0879b8db9412',x:'5af708a2-85ea-4917-9c26-c9cecf7c42db',d:[
+[[2,3,'İnsansız Araç Teknolojileri',OD,'ELT LAB'],[6,7,'Sosyal ve Kültürel Etkinlikler',OD,'D-104']],
+[[2,3,'Kumanda Sistemleri ve PLC',MD,'ELT LAB']],
+[[1,3,'Kumanda Sistemleri ve PLC',MD,'ELT LAB'],[4,5,'Bilgisayarlı Devre Tasarımı',AK,'ELT LAB'],[6,7,'Elektrik Enerjisi Üretim, İletim ve Dağıtım Sistemleri',AK,'D-201']],
+[[1,1,'Staj Değerlendirme',MD,'D-306'],[2,3,'Güç Elektroniği',AK,'D-301'],[4,5,'Programlamaya Giriş',MD,'D-201'],[6,7,'Mikro İşlemciler/Mikro Denetleyiciler',MD,'D-106']],
+[[5,6,'Mikro İşlemciler/Mikro Denetleyiciler',MD,'D-101'],[7,7,'Staj Değerlendirme',MD,'D-306']]],
+e:[['2026-12-28','10:00','ELT 259','Sosyal ve Kültürel Etkinlikler',OD,'D103'],['2026-12-28','12:00','ELT 261','İnsansız Araç Teknolojileri',OD,'D102'],['2026-12-29','14:00','ELT 215','Güç Elektroniği',AK,'D102'],['2026-12-30','13:00','ELT 269','Bilgisayarlı Devre Tasarımı',AK,'D101'],['2026-12-31','11:00','ELT 233','Elektrik Enerjisi Üretim, İletim ve Dağıtım Sistemleri',AK,'D101'],['2027-01-04','12:00','ELT 237','Staj Değerlendirme',MD,'D101'],['2027-01-05','13:00','ELT 253','Kumanda Sistemleri ve PLC',MD,'D103'],['2027-01-06','14:00','ELT 243','Programlamaya Giriş',MD,'TRS'],['2027-01-07','12:00','ELT 205','Mikro İşlemciler/Mikro Denetleyiciler',MD,'D105']]}};
+// [ad, görev, dahili, e-posta, görüşme saati]
+const H=[[HY,'Bölüm Başkanı','3820','hasan.yasar@aksaray.edu.tr','Çarşamba ve Perşembe, 11:50 - 12:50'],[AK,'','3824','','Pazartesi, Çarşamba ve Perşembe, 11:50 - 12:20'],[MD,'','3824','mehmetcan.demir@aksaray.edu.tr','Çarşamba ve Perşembe, 11:50 - 12:50'],[AI,'','3812','','Pazartesi ve Çarşamba, 11:50 - 12:20'],[OD,'','3804','onurdogan@aksaray.edu.tr','']];
+// sınıf danışmanı, staj danışmanı
+const V={m1:[HY,HY],m2:[AK,HY],e1:[MD,MD],e2:[AI,MD]};
+const A=(u,t)=>`<a class="b" target="_blank" rel="noopener" href="${u}">${t}</a>`;
+const T='Europe/Istanbul',iso=()=>new Date().toLocaleDateString('en-CA',{timeZone:T}),U=s=>Date.parse(s+'T12:00Z');
+const fd=(s,o)=>new Date(U(s)).toLocaleDateString('tr-TR',{timeZone:'UTC',...o});
+const wd=(new Date(U(iso())).getUTCDay()+6)%7;
+let cur=C[get('eob-sinif')]?get('eob-sinif'):'m1',day=wd>4?0:wd;
+const draw=()=>{const c=C[cur],now=Date.now(),t=iso();
+ $('#cls').innerHTML=Object.entries(C).map(([k,v])=>`<button id="c-${k}" data-k="${k}" aria-pressed="${k===cur}">${v.n}</button>`).join('');
+ $$('.cn').forEach(e=>e.textContent=c.n);
+ const ni=c.e.findIndex(e=>Date.parse(`${e[0]}T${e[1]}+03:00`)>now),n=c.e[ni];
+ if(n){const g=Math.round((U(n[0])-U(t))/864e5);
+  $('#next').innerHTML=`<b>${g?g+'<i>gün kaldı</i>':n[1]+'<i>bugün</i>'}</b><span class="m">Sıradaki sınavınız</span><strong>${n[3]}</strong><span>${fd(n[0],{day:'numeric',month:'long',weekday:'long'})}, saat ${n[1]}, ${n[5]}</span>`}
+ else if(!c.e.length)$('#next').innerHTML='<strong style="grid-column:1/-1">Sınav programı değişti</strong><span style="grid-column:1/-1">Gün, saat ve salon için aşağıdaki resmî PDF\'e bakın.</span>';
+ else $('#next').innerHTML='<strong style="grid-column:1/-1">Güz finalleriniz bitti</strong><span style="grid-column:1/-1">Bütünleme sınavları 15 - 20 Ocak 2027</span>';
+ {const k=ni<0?c.e.length:ni;$('#pil').innerHTML=!c.e.length?'<b>Sınav programı değişti, resmî PDF\'e bakın.</b>':`<div aria-hidden="true">${c.e.map((_,i)=>`<i class="${i<k?'f':''}"></i>`).join('')}</div><span>${k===c.e.length?'Pil doldu, finaller bitti!':k?`Final pili: ${c.e.length} sınavdan ${k} tanesi geride`:`Final pili boş, ${c.e.length} sınavla dolacak`}</span>`}
+ $('#exl').innerHTML=c.e.map((e,i)=>`<div class="ex ${ni<0||i<ni?'past':i===ni?'nx':''}"><time>${fd(e[0],{day:'numeric',month:'long'})}<small>${fd(e[0],{weekday:'long'})}</small></time><span class="h">${e[1]}</span><div><b>${e[3]}</b><br><span class="r">${e[5]}</span> <small>${e[2]}, ${e[4]}</small></div></div>`).join('');
+ $('#expdf').href=B+'indir/'+c.x+'.pdf';$('#dpdf').href=B+'indir/'+c.p+'.pdf';
+ $('#dnote').textContent=t>'2026-12-27'?'2026-2027 güz dönemi. Dersler 27 Aralık 2026\'da bitti, bahar dersleri 1 Şubat 2027\'de başlıyor.':'2026-2027 güz dönemi, dersler 27 Aralık 2026\'da bitiyor.';
+ $('#dn').innerHTML=K.map((k,i)=>`<button id="d-${i}" data-i="${i}" aria-label="${D[i]}" aria-pressed="${i===day}">${k}</button>`).join('');
+ $('#dl').innerHTML=c.d.map((l,i)=>`<div class="${i===day?'on':''}"><h3>${D[i]}</h3>${l.map(x=>`<div class="c"><small>${S[x[0]]} - ${F[x[1]]}</small><b>${x[2]}</b><span class="r">${x[4]}</span> <small>${x[3]}</small></div>`).join('')||'<p class="m">Bu gün ders yok.</p>'}</div>`).join('');
+ $('#dan').innerHTML=`<div>Sınıf danışmanınız<b>${V[cur][0]}</b></div><div>Staj danışmanınız<b>${V[cur][1]}</b></div>`;
+ $('#hl').innerHTML=H.map(h=>{const k=[...new Set(c.d.flat().filter(x=>x[3]===h[0]).map(x=>x[2]))],p='0382 288 '+h[2].slice(0,2)+' '+h[2].slice(2);
+  return `<div class="h1"><div><b>Öğr. Gör. ${h[0]}</b>${h[1]?', '+h[1]:''}${h[3]?`<br><a href="mailto:${h[3]}">${h[3]}</a>`:''}${h[4]?`<br>Görüşme saati: <b>${h[4]}</b>`:''}${k.length?`<br><small>${c.n} dersleri: ${k.join(', ')}</small>`:''}</div><a class="b" href="tel:+90382288${h[2]}">${p}</a></div>`}).join('')};
+$('#cls').onclick=e=>{const k=e.target.dataset.k;if(k){cur=k;put('eob-sinif',k);draw();say();$('#c-'+k).focus()}};
+$('#dn').onclick=e=>{const i=e.target.dataset.i;if(i){day=+i;draw();$('#d-'+i).focus()}};
+$('#du').innerHTML=[['2026-2027-guz-yariyili-final-sinav-programi-yayimlandi','Güz final sınav programı yayımlandı'],['ortak-egitim-isletmede-mesleki-egitim-basvurulari-hakkinda-duyuru','Ortak eğitim başvuruları hakkında'],['staj-islemleri-hakkinda-duyuru','Staj işlemleri hakkında'],['duyurular','Tüm duyurular']].map(x=>A(B+x[0],x[1])).join('');
+const bo='https://obs.aksaray.edu.tr/oibs/bologna/index.aspx?lang=tr&amp;curOp=showPac&amp;curUnit=13&amp;curSunit=';
+$('#ll').innerHTML=[['https://obs.aksaray.edu.tr/','OBS'],['https://asum.aksaray.edu.tr/','ASÜM'],['https://ogris.aksaray.edu.tr/akademik-takvim','Akademik takvim'],[bo+1308,'Mekatronik ders bilgi paketi (Bologna)'],[bo+1306,'Elektronik Teknolojisi ders bilgi paketi (Bologna)'],[B,'Bölüm web sitesi']].map(x=>A(...x)).join('');
+const Q=['Staj Kabul Formu ile Sözleşme Formunu öğrenci işlerinden alın, İşyeri Bilgi Formunu bölüm sitesinden indirin.','Formları işyerine doldurtun, kaşeletip imzalatın.','İşyerinin uygunluğunu programınızın staj komisyonuna onaylatın.','Kabul ve sözleşme formlarını staj başlamadan önce yüksekokul sekreterliğine teslim edin.','Staj defterini ve değerlendirme formunu alın, fotoğrafınızı yapıştırıp yüksekokul sekreterine onaylatın.','SGK girişiniz yapıldıktan sonra, belirlenen tarihte staja başlayın.','Staj bitince defterin her sayfasını işyeri yetkilisine onaylatın. Değerlendirme formunu kaşeli, imzalı ve kapalı zarfta alın.','Defteri, değerlendirme formunu ve İşyeri Bilgi Formunu dönem başında duyurulan tarihte teslim edin.','Staj mülakatına girin.'];
+const done=get('eob-staj')||{};
+$('#sl').innerHTML=Q.map((q,i)=>`<label class="st"><input type="checkbox" id="s-${i}" ${done[i]?'checked':''}><span>${q}</span></label>`).join('');
+const pr=()=>{const n=$$('#sl :checked').length;$('#sp').textContent=n?`${Q.length} adımdan ${n} tanesi tamam.`:'Tamamladığınız adımı işaretleyin.';$('#bar i').style.width=n/Q.length*100+'%'};
+$('#sl').onchange=e=>{done[e.target.id.slice(2)]=e.target.checked;put('eob-staj',done);pr();if($$('#sl :checked').length===Q.length)party()};
+// Volt: robotun sözleri
+const calm=()=>matchMedia('(prefers-reduced-motion:reduce)').matches;
+const L=["Kısa devre yapmadan önce mola ver. Ben bile şarja giriyorum.","PLC bile işini sırayla yapıyor. Konuları sen de sırayla bitir.","\"Bu sınavda çıkar mı?\" diye sorma. Çıkar.","Kaydetmeden SolidWorks kapatan bir arkadaşım vardı. Hâlâ aynı parçayı çiziyor.","Cevabın birimi tutmuyorsa cevap da tutmuyordur. Birime bak.","Tornada acele eden parçayı bozar. Ders çalışmak da öyle.","Direncin yüksek olsun, ama öğrenmeye karşı değil.","Hata vermek kötü değil. Ben günde kırk kere veriyorum, sonra düzeltiyorum.","Son gece çalışması yedek pil gibidir. Ana kaynak olarak kullanma.","Uyku da çalışma programının parçası. Ben bile gece bekleme moduna geçiyorum."];
+let li=Math.floor(Math.random()*L.length);
+const hi=()=>{const v=$('#volt');v.classList.remove('hi');void v.offsetWidth;v.classList.add('hi')};
+const say=()=>{const c=C[cur],n=c.e.find(e=>Date.parse(`${e[0]}T${e[1]}+03:00`)>Date.now()),g=n?Math.round((U(n[0])-U(iso()))/864e5):-1;
+ $('#say').textContent=!c.e.length?'Sınav programı değişmiş. En doğrusu resmî PDF, oraya bak.':g<0?'Finaller bitti! Vidalarımı gevşetip dinleniyorum, sen de dinlen.':g===0?`Bugün ${n[3]} günü. Kimlik ve kalem tamam mı? Başarılar!`:g===1?`Yarın ${n[3]} var. Tekrarını yap, sonra erken uyu.`:`Selam, ben Volt! ${n[3]} için ${g} günün var. Bugün bir konu bitirsen yeter.`;hi()};
+$('#volt').onclick=()=>{li=(li+1)%L.length;$('#say').textContent=L[li];hi()};
+const party=()=>{if(calm())return;for(let i=0;i<36;i++){const e=document.createElement('i');e.className='cf';e.style.cssText=`left:${50+(Math.random()-.5)*20}vw;top:60vh;background:${['#b8431a','#ffb08d','#4fb3e8','#12305a'][i%4]}`;document.body.append(e);
+ e.animate([{transform:'none',opacity:1},{transform:`translate(${(Math.random()-.5)*70}vw,${-20-Math.random()*40}vh) rotate(${Math.random()*720}deg)`,opacity:1,offset:.5},{transform:`translate(${(Math.random()-.5)*90}vw,45vh) rotate(${Math.random()*1200}deg)`,opacity:0}],{duration:1500+Math.random()*900,easing:'ease-out'}).onfinish=()=>e.remove()}};
+// Günün sorusu: [soru, seçenekler, doğru seçenek, açıklama]
+const W=[['12 V kaynağa 4 Ω direnç bağladık. Kaç amper geçer?',['48 A','3 A','0,33 A'],1,'I = V / R = 12 / 4 = 3 A.'],
+['LED\'in uzun bacağı hangisidir?',['Anot (+)','Katot (-)','Fark etmez'],0,'Uzun bacak anottur, artı tarafa bağlanır.'],
+['CNC\'de G00 komutu ne yapar?',['Programı bitirir','Talaş kaldırarak ilerler','Hızlı konumlanır'],2,'G00 hızlı konumlamadır. Talaşlı doğrusal ilerleme G01\'dir.'],
+['İki adet 10 Ω direnci paralel bağladık. Eşdeğer direnç?',['20 Ω','5 Ω','10 Ω'],1,'Eşit iki direnç paralelken değer yarıya iner: 5 Ω.'],
+['Onluk 5 sayısı ikilik sistemde nasıl yazılır?',['101','110','011'],0,'4 + 0 + 1 = 5, yani 101.'],
+['Teknik resimde görünmeyen kenarlar nasıl çizilir?',['Kalın sürekli çizgi','Kesik çizgi','Serbest el çizgisi'],1,'Görünmeyen kenarlar kesik çizgiyle gösterilir.'],
+['Voltmetre devreye nasıl bağlanır?',['Seri','Fark etmez','Paralel'],2,'Voltmetre ölçülecek elemana paralel, ampermetre seri bağlanır.'],
+['100 N kuvvet 10 cm² alana etki ediyor. Basınç kaç bar?',['1 bar','10 bar','1000 bar'],0,'100 / 10 = 10 N/cm², bu da 1 bar eder.'],
+['VE (AND) kapısının çıkışı ne zaman 1 olur?',['Girişlerden biri 1 iken','Bütün girişler 1 iken','Bütün girişler 0 iken'],1,'VE kapısı bütün girişlerin 1 olmasını ister.'],
+['Diyot devrede ne iş yapar?',['Akımı tek yönde geçirir','Gerilimi yükseltir','Enerji depolar'],0,'Diyot akımı tek yönde geçirir, ters yönde engeller.'],
+['Pnömatik sistemler hangi akışkanla çalışır?',['Hidrolik yağ','Su','Basınçlı hava'],2,'Pnömatikte basınçlı hava, hidrolikte genellikle yağ kullanılır.']];
+let qi=Math.floor(U(iso())/864e5)%W.length;
+const ask=()=>{const q=W[qi];$('#qq').textContent=q[0];$('#qf').textContent='';$('#qo').innerHTML=q[1].map((o,i)=>`<button id="q-${i}" data-i="${i}">${o}</button>`).join('')};
+$('#qo').onclick=e=>{const i=e.target.dataset.i,q=W[qi];if(i===undefined||$('#qo .ok'))return;const ok=+i===q[2];if(!ok)e.target.className='no';$('#q-'+q[2]).className='ok';$('#qf').textContent=(ok?'Doğru! ':'Olmadı ama artık biliyorsunuz. ')+q[3];if(ok)party()};
+$('#qn').onclick=()=>{qi=(qi+1)%W.length;ask()};
+// Projeler ve etkinlikler (yeniden eskiye): [YYYY-MM, tür, başlık, açıklama, bölüm sitesindeki sayfa, video]
+const N=[['2026-12','Proje','İnsansız Deniz Aracı Simülatörü','Rüzgârı, akıntıyı ve sensör gürültüsünü ayarlayın, hazır otopilotu deneyin ya da kendinizinkini yazın.','insansiz-deniz-araci-simulatoru-yayinda','https://www.youtube.com/shorts/K2R2zrFeVaM'],
+['2026-06','Proje','Dört öğrenci projesine TÜBİTAK 2209-A desteği','2024 çağrısından üç, 2025 çağrısından bir proje destek aldı.','AGF'],
+['2026-05','Teknik gezi','Kapadokya Havalimanı, Tuzköy HES ve GES','Enerji üretimi, otomasyon ve havalimanı altyapısı yerinde incelendi.','mekatronik-ve-elektronik-programi-ogrencilerinden-teknik-gezi'],
+['2026-05','Teknik gezi','TUSAŞ, Ankara','Havacılık projeleri tanıtıldı, orada çalışan bir mezunumuzla söyleşi yapıldı.','EOF'],
+['2026-05','Etkinlik','Münazara: 2 yıllık mı, 4 yıllık mı?','Mekatronik 2. sınıf öğrencileri iki takım hâlinde tartıştı.','ortakoy-myoda-2-yillik-teknik-egitim-mi--4-yillik-universite-egitimi-mi-daha-avantajli-konulu-munazara-etkinligi-duzenlendi'],
+['2026-05','Etkinlik','İç Anadolu Kariyer Fuarı (İKAF)','Staj, mesleki eğitim ve iş olanakları firmalarla konuşuldu.','ortakoy-myo-mekatronik-ogrencileri-ikaf-kariyer-fuarina-katildi'],
+['2026-04','Gönüllülük','Kampüste çevre temizliği','Gönüllülük Çalışmaları dersi yeşil alanlarda işlendi.','elektronik-ve-otomasyon-bolumunden-anlamli-cevre-hareketi'],
+['2026-04','Gönüllülük','Sokak hayvanları için bağış standı','Mama, barınma ve tedavi ihtiyaçları için yardım toplandı.','gelecegin-teknoloji-elcilerinden-can-dostlarimiza-anlamli-destek'],
+['2026-03','Etkinlik','Dron eğitimi','Dron pilotları çalışma ilkelerini anlattı, uygulamalı gösterim yaptı.','elektronik-ve-otomasyon-bolumumuzde-dron-egitimi-gerceklestirildi'],
+['2025-11','Etkinlik','Bölümler arası voleybol turnuvası','Öğrenci takımları Ortaköy MYO spor alanında karşılaştı.','TKF'],
+['2025-11','Proje','TÜBİTAK 2209-A ve 2209-B eğitimi','Başvuru, destek kapsamı ve proje yazımı anlatıldı.','AGF'],
+['2025-10','Teknik gezi','MAKTEK Konya Fuarı','CNC tezgâhları, CAD/CAM ve robotik uygulamalar incelendi.','ortakoy-myo-mekatronik-ogrencileri-maktek-konya-fuarini-ziyaret-etti'],
+['2025-02','Teknik gezi','Akko Makina ve Ceylan Robot, Konya','CNC takım teknolojileri ve endüstriyel robotlar üretim ortamında görüldü.','ortakoy-myo-mekatronik-ogrencilerinden-akko-makina-ve-ceylan-robota-teknik-gezi']];
+let pk='Tümü',all=false;
+$('#pf').innerHTML=['Tümü',...new Set(N.map(n=>n[1]))].map((k,i)=>`<button id="p-${i}" data-k="${k}">${k}</button>`).join('');
+$('#pl').innerHTML=N.map(n=>`<article data-k="${n[1]}"><span class="k">${n[1]}, ${fd(n[0]+'-15',{month:'long',year:'numeric'})}</span><b>${n[2]}</b><span>${n[3]}</span><div><a target="_blank" rel="noopener" href="${B+n[4]}">Ayrıntılar</a>${n[5]?`<a target="_blank" rel="noopener" href="${n[5]}">Videoyu izle</a>`:''}</div></article>`).join('');
+const pshow=()=>{let c=0;$$('#pl article').forEach(a=>{const m=pk==='Tümü'||a.dataset.k===pk;a.hidden=!m||(pk==='Tümü'&&!all&&c>=6);if(m)c++});$$('#pf button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.k===pk));$('#pm').hidden=pk!=='Tümü'||all||c<=6};
+$('#pf').onclick=e=>{if(e.target.dataset.k){pk=e.target.dataset.k;pshow()}};$('#pm').onclick=()=>{all=true;pshow()};
+// Fikir formu: metni e-postaya hazırlar, sayfa hiçbir yere kayıt göndermez
+const TO='hasan.yasar@aksaray.edu.tr',FF=['f-ad','f-ba','f-fi'],fv=i=>$('#'+i).value.trim();
+const msg=()=>[`Hocam merhaba,`,'',`Bir proje fikrim var${fv('f-ba')?': '+fv('f-ba'):'.'}`,'',fv('f-fi'),'',`Ad: ${fv('f-ad')||'-'}`,`Sınıf: ${C[cur].n}`].join('\r\n');
+const fup=()=>{const q=encodeURIComponent('Proje fikri'+(fv('f-ba')?': '+fv('f-ba'):'')),b=encodeURIComponent(msg()),ok=fv('f-fi').length>9;
+ $('#f-ma').href=ok?`mailto:${TO}?subject=${q}&body=${b}`:'#proje';$('#f-gm').href=ok?`https://mail.google.com/mail/?view=cm&fs=1&to=${TO}&su=${q}&body=${b}`:'#proje';
+ try{sessionStorage.setItem('eob-fikir',JSON.stringify(FF.map(i=>$('#'+i).value)))}catch(e){}};
+try{(JSON.parse(sessionStorage.getItem('eob-fikir'))||[]).forEach((v,i)=>$('#'+FF[i]).value=v)}catch(e){}
+const need=e=>{fup();if(fv('f-fi').length>9)return false;e.preventDefault();$('#f-no').textContent='Önce fikrinizi bir iki cümleyle yazın.';$('#f-fi').focus();return true};
+$('#fk').oninput=fup;$('#fk').onsubmit=e=>e.preventDefault();
+$('#f-ma').onclick=$('#f-gm').onclick=e=>{if(!need(e))$('#f-no').textContent='E-postanız açıldıysa gönder düğmesine basmayı unutmayın.'};
+$('#f-ko').onclick=async e=>{if(need(e))return;try{await navigator.clipboard.writeText(msg());$('#f-no').textContent='Metin kopyalandı. E-postanıza yapıştırıp aşağıdaki adrese gönderin.'}catch(x){$('#f-no').textContent='Kopyalanamadı. Metni kutudan seçip kopyalayın.'}};
+fup();pshow();draw();pr();say();ask();setInterval(()=>{if(!document.activeElement?.closest('#cls,#dn'))draw()},6e4);
+}
+</script></body></html>

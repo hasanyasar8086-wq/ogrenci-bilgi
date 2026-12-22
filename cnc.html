@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Volt'a parça işlet</title>
+<meta name="description" content="G kodu yazarak torna parçası işleten mini CNC oyunu. Aksaray Üniversitesi Ortaköy MYO, Elektronik ve Otomasyon Bölümü.">
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}body{margin:0;background:#12305a;color:#fff;font:17px/1.45 Barlow,Arial,sans-serif;overflow-x:clip}
+.w{max-width:1160px;margin:auto;padding:18px max(16px,3vw) 40px}a{color:#ffb08d}
+h1{font-size:clamp(30px,6vw,42px);line-height:1.05;margin:8px 0 14px}h2{font-size:22px;margin:0 0 4px;line-height:1.15}p{margin:6px 0;max-width:70ch}
+button{font:600 16px/1.2 Barlow,Arial,sans-serif;min-height:46px;border-radius:8px;border:1.5px solid #7f9cc2;background:transparent;color:#fff;padding:8px 14px;cursor:pointer}
+button:disabled{opacity:.45;cursor:default}:focus-visible{outline:3px solid #ffb08d;outline-offset:2px}.m{color:#c5d4e8;font-size:15px}
+#lv{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin-bottom:14px}#lv button{padding:6px 2px}#lv [aria-pressed=true]{background:#fff;color:#12305a;border-color:#fff}#lv .ok::after{content:" ✓";color:#ffb08d}#lv [aria-pressed=true].ok::after{color:#b8431a}
+main{display:grid;gap:18px}@media(min-width:900px){main{grid-template-columns:3fr 2fr;align-items:start}}
+canvas{scroll-margin-top:10px;display:block;width:100%;border-radius:12px;background:#0a1c35}
+#vr{display:flex;gap:14px;align-items:center;margin-top:12px}#volt{flex:none;width:76px}#volt svg{display:block;width:100%;overflow:visible}
+#say{position:relative;margin:0;background:#fff;color:#14253a;padding:11px 15px;border-radius:12px;font-weight:500;flex:1}#say::before{content:"";position:absolute;left:-8px;top:calc(50% - 8px);border:8px solid transparent;border-left:0;border-right-color:#fff}
+#say.k{background:#ffd9c9}#say.k::before{border-right-color:#ffd9c9}#say.i{background:#d3f3e2}#say.i::before{border-right-color:#d3f3e2}
+.arm{transform-origin:100px 88px}.sev .arm{animation:wv .3s 6 alternate}.kir svg{animation:sh .08s 8 alternate}@keyframes wv{to{transform:rotate(24deg)}}@keyframes sh{from{transform:translateX(-4px)}to{transform:translateX(4px)}}
+#ed{display:grid;grid-template-columns:38px 1fr;background:#0a1c35;border-radius:10px;margin-top:10px;font:600 17px/26px ui-monospace,Consolas,monospace;overflow:hidden}
+#no{padding:10px 0;text-align:right;color:#7f9cc2;white-space:pre;overflow:hidden;height:300px}#no b{color:#12305a;background:#ffb08d;display:block;padding-right:2px}#no span{display:block;padding-right:2px}
+#kod{font:inherit;color:#fff;background:transparent;border:0;resize:none;padding:10px;height:300px;width:100%;white-space:pre;overflow:auto;text-transform:uppercase}#kod:focus-visible{outline-offset:-3px}
+@media(max-width:899px){#no,#kod{height:236px!important}}
+#tus{display:grid;grid-template-columns:repeat(6,1fr);gap:6px;margin-top:8px}#tus button{padding:4px 0;min-height:44px;background:#1c4275;border:0}
+.bt{display:grid;grid-template-columns:2fr 1fr 1fr;gap:8px;margin-top:10px}#cal{background:#ffb08d;color:#12305a;border:0}
+details{margin-top:14px;border-top:1px solid #2b5088;padding-top:8px}summary{cursor:pointer;font-weight:600;min-height:44px;display:flex;align-items:center}dl{display:grid;grid-template-columns:auto 1fr;gap:6px 14px;margin:0}dt{font-weight:700;color:#ffb08d}dd{margin:0}
+.uy{border:1.5px solid #ffb08d;border-radius:10px;padding:10px 14px;margin-top:16px}
+@media(prefers-reduced-motion:reduce){*{animation:none!important}}
+</style></head><body><div class="w">
+<a href="./">Öğrenci bilgi sayfasına dön</a>
+<h1>Volt'a parça işlet</h1>
+<div id="lv" role="group" aria-label="Bölüm seçin"></div>
+<main><div><canvas id="c" height="270" role="img" aria-label="Torna tezgâhının yandan görünüşü: ayna, iş parçası, hedef profil ve kesici takım"></canvas>
+<p class="m" id="dro"></p>
+<div id="vr"><div id="volt"><svg viewBox="0 0 120 130" aria-hidden="true">
+<g class="arm"><path d="M100 88q14-6 12-26" fill="none" stroke="#8fa9c9" stroke-width="8" stroke-linecap="round"/><circle cx="112" cy="58" r="8" fill="#ffb08d"/></g>
+<path d="M20 88q-12 8-10 22" fill="none" stroke="#8fa9c9" stroke-width="8" stroke-linecap="round"/><circle cx="10" cy="112" r="8" fill="#ffb08d"/>
+<path d="M60 26V12" stroke="#8fa9c9" stroke-width="5"/><circle class="led" cx="60" cy="9" r="7" fill="#ffb08d"/>
+<rect x="26" y="78" width="68" height="46" rx="12" fill="#c9d8ea"/><path d="M26 108h68v4a12 12 0 0 1-12 12H38a12 12 0 0 1-12-12z" fill="#a9bdd6"/>
+<path d="M64 84 50 102h9l-3 15 15-20h-9z" fill="#b8431a"/>
+<rect x="14" y="24" width="92" height="52" rx="16" fill="#e6eef8"/><rect x="24" y="34" width="72" height="32" rx="10" fill="#0a1c35"/>
+<g class="eye" fill="#8ff0ff"><circle cx="44" cy="48" r="6"/><circle cx="76" cy="48" r="6"/></g><path id="agiz" d="M52 57q8 6 16 0" fill="none" stroke="#8ff0ff" stroke-width="3" stroke-linecap="round"/></svg></div><p id="say" aria-live="polite"></p></div></div>
+<div><h2 id="ad"></h2><p id="gor"></p>
+<div id="ed"><div id="no" aria-hidden="true"></div><textarea id="kod" spellcheck="false" autocapitalize="characters" autocomplete="off" aria-label="G kodu programı"></textarea></div>
+<div id="tus" aria-label="Hızlı tuşlar"></div>
+<div class="bt"><button id="cal">Çalıştır</button><button id="ipu">İpucu</button><button id="sif">Baştan</button></div>
+</div></main>
+<details><summary>Kodlar ne işe yarar?</summary><dl><dt>G00</dt><dd>Hızlı git. Parçaya değmeden yaklaşmak için.</dd><dt>G01</dt><dd>Keserek düz ilerle. F ister.</dd><dt>G02 / G03</dt><dd>Yay çizerek kes. R yarıçaptır. Bu tezgâhta dışa bombeli köşe G03 ile işlenir.</dd><dt>X</dt><dd>Çap ölçüsü. X40, takımı 40 mm çapa götürür.</dd><dt>Z</dt><dd>Boy ölçüsü. Parçanın alnı Z0, aynaya doğru eksi.</dd><dt>F</dt><dd>İlerleme, mm/devir. Örnek: F0.2</dd><dt>S, M03</dt><dd>Devir ve iş milini döndür.</dd><dt>M30</dt><dd>Program sonu.</dd></dl>
+<p class="m">Kurallar: Parça 50 mm çapında. Bir pasoda yarıçaptan en çok 6 mm alınır (çapta 12 mm). Z-64'ten sonrası aynadır.</p></details>
+<p class="uy"><b>Bu bir oyun.</b> Gerçek tezgâhın takım, devir ve bağlama kuralları burada sadeleştirildi. Buradaki programı hocanız onaylamadan gerçek tezgâhta çalıştırmayın.</p>
+</div>
+<script>
+{
+const $=s=>document.querySelector(s),get=k=>{try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}},put=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
+const DZ=.25,L=80,N=L/DZ,R0=25,AY=-64,MAXD=6.05,MAXA=3.05,EV={x:60,z:10};
+const BAS='G21 G40 G99\nT0101\nG97 S1000 M03\n';
+// Bölümler: hedef = z (mm, eksi) için istenen yarıçap
+const B=[
+{ad:'Tek rakam',gor:'Çapı 40 mm, boyu 30 mm bir kademe istiyoruz. Program hazır ama bir sayı yanlış. Bul ve düzelt.',h:z=>z>-30?20:25,
+ k:BAS+'G00 X40 Z2\nG01 Z-20 F0.2\nG00 X60\nG00 Z10\nM30',i:['Kademenin boyu Z ile verilir.','G01 satırındaki Z-20, Z-30 olmalı.'],c:BAS+'G00 X40 Z2\nG01 Z-30 F0.2\nG00 X60\nG00 Z10\nM30'},
+{ad:'Kademeli mil',gor:'Önce Ø40 (45 mm boy), sonra Ø30 (20 mm boy). İlk paso hazır, ikincisini sen yaz.',h:z=>z>-20?15:z>-45?20:25,
+ k:BAS+'G00 X40 Z2\nG01 Z-45 F0.2\nG00 X60\nG00 Z2\n\nG00 X60\nG00 Z10\nM30',i:['Boş satıra Ø30 için aynı düzeni yaz: G00 ile yaklaş, G01 ile kes.','G00 X30 ve altına G01 Z-20 F0.2'],c:BAS+'G00 X40 Z2\nG01 Z-45 F0.2\nG00 X60\nG00 Z2\nG00 X30\nG01 Z-20 F0.2\nG00 X60\nG00 Z10\nM30'},
+{ad:'Konik uç',gor:'Ucu Ø20, 30 mm geride Ø40 olan bir konik. Kaba pasolar hazır, son koniği sen işle.',h:z=>z>-30?10-z/3:25,
+ k:BAS+'G00 X40 Z2\nG01 Z-30 F0.2\nG00 X60\nG00 Z2\nG00 X30\nG01 Z-15 F0.2\nG00 X60\nG00 Z2\nG00 X20\nG01 Z0 F0.1\n\nG00 X60\nG00 Z10\nM30',i:['G01 aynı anda hem X hem Z alabilir.','Boş satıra G01 X40 Z-30 yaz.'],c:BAS+'G00 X40 Z2\nG01 Z-30 F0.2\nG00 X60\nG00 Z2\nG00 X30\nG01 Z-15 F0.2\nG00 X60\nG00 Z2\nG00 X20\nG01 Z0 F0.1\nG01 X40 Z-30\nG00 X60\nG00 Z10\nM30'},
+{ad:'Yuvarlak köşe',gor:'Ø40 milin ucuna R5 yuvarlatma. Köşe Ø30 Z0 noktasında başlar.',h:z=>z>-5?15+Math.sqrt(Math.max(0,25-(z+5)**2)):z>-30?20:25,
+ k:BAS+'G00 X40 Z2\nG01 Z-30 F0.2\nG00 X60\nG00 Z2\nG00 X30\n\n\nG00 X60\nG00 Z10\nM30',i:['Önce G01 Z0 ile alna değ, sonra yayı çiz. Dışa bombeli köşe G03 ister.','G01 Z0 F0.1 ve altına G03 X40 Z-5 R5'],c:BAS+'G00 X40 Z2\nG01 Z-30 F0.2\nG00 X60\nG00 Z2\nG00 X30\nG01 Z0 F0.1\nG03 X40 Z-5 R5\nG00 X60\nG00 Z10\nM30'},
+{ad:'Usta işi: küre uç',gor:'Ø40 milin ucunda R20 yarım küre. Kaba pasoları da son yayı da sen yazıyorsun.',h:z=>z>-20?Math.sqrt(Math.max(0,400-(z+20)**2)):z>-30?20:25,
+ k:BAS+'G00 X40 Z2\nG01 Z-30 F0.2\nG00 X60\nG00 Z2\n\n\n\nG00 X60\nG00 Z10\nM30',i:['Küreye doğrudan girersen paso çok derin olur. Ø30, Ø20 ve Ø10 ile kademeli boşalt.','Kaba: X30 Z-6.5, X20 Z-2.5, X10 Z-0.5. Son: X0 Z0 noktasından G03 X40 Z-20 R20'],c:BAS+'G00 X40 Z2\nG01 Z-30 F0.2\nG00 X60\nG00 Z2\nG00 X30\nG01 Z-6.5\nG00 X60\nG00 Z2\nG00 X20\nG01 Z-2.5\nG00 X60\nG00 Z2\nG00 X10\nG01 Z-0.5\nG00 X60\nG00 Z2\nG00 X0\nG01 Z0 F0.1\nG03 X40 Z-20 R20\nG00 X60\nG00 Z10\nM30'}];
+// Yorumlayıcı: metin -> hareketler. Hata olursa {sat,m} fırlatır
+const oku=t=>{const mv=[];let g=null,x=EV.x,z=EV.z,f=0,mil=false,son=false;const hata=(i,m)=>{throw{sat:i,m,mv}};
+ t.split('\n').forEach((sr,i)=>{if(son)return;const q=sr.toUpperCase().replace(/\(.*?\)|;.*$/g,'').replace(/İ/g,'I').replace(/,/g,'.').replace(/^\s*N\d+/,'').replace(/\s+/g,'');if(!q||q==='%'||/^O\d+$/.test(q))return;
+  const w=q.match(/[A-Z][-+]?(\d+\.?\d*|\.\d+)/g)||[];if(w.join('')!==q)hata(i,`Bu satırı okuyamadım: "${sr.trim()}". Harften sonra sayı gelmeli.`);
+  let nx=null,nz=null,r=null,ev=false;const gs=[],ms=[];
+  for(const k of w){const v=+k.slice(1);switch(k[0]){case'G':gs.push(v);break;case'M':ms.push(v);break;case'X':nx=v;break;case'Z':nz=v;break;case'U':nx=x+v;break;case'W':nz=z+v;break;case'F':f=v;break;case'R':r=v;break;case'S':case'T':break;default:hata(i,`${k[0]} harfini bu tezgâh tanımıyor.`)}}
+  for(const v of gs){if([0,1,2,3].includes(v))g=v;else if(v===28)ev=true;else if(![18,21,40,50,54,80,96,97,99].includes(v))hata(i,`G${v} bu oyunda yok. G00, G01, G02 ve G03 yeterli.`)}
+  for(const v of ms){if(v===3)mil=true;else if(v===5)mil=false;else if(v===4)hata(i,'M04 parçayı ters döndürür. Bu takımla M03 kullan.');else if(v===30||v===2)son=true;else if(![0,1,8,9].includes(v))hata(i,`M${v} bu oyunda yok.`)}
+  if(ev){mv.push({i,g:0,x0:x,z0:z,x1:EV.x,z1:z,mil});mv.push({i,g:0,x0:EV.x,z0:z,x1:EV.x,z1:EV.z,mil});x=EV.x;z=EV.z;return}
+  if(nx===null&&nz===null)return;if(g===null)hata(i,'Takım nasıl gitsin? Satıra G00 ya da G01 yaz.');
+  nx??=x;nz??=z;if(nx<0)hata(i,'X eksi olamaz, burada çap yazıyoruz.');if(nx>80||nz>25)hata(i,'Eksen sınırını aştın. X en çok 80, Z en çok 25.');
+  if(g&&!f)hata(i,'İlerleme yok. Kesme satırına F0.2 gibi bir değer ekle.');
+  const a={i,g,x0:x,z0:z,x1:nx,z1:nz,mil};
+  if(g>1){if(!r)hata(i,`G0${g} için R yarıçapı gerekli.`);const ax=z,ay=x/2,dx=nz-z,dy=nx/2-x/2,d=Math.hypot(dx,dy);if(d<.001||d>2*r+.01)hata(i,`R${r} bu iki noktayı birleştirmiyor.`);
+   const h=Math.sqrt(Math.max(0,r*r-d*d/4)),s=g===3?1:-1;a.cz=ax+dx/2-s*h*dy/d;a.cr=ay+dy/2+s*h*dx/d;a.R=r;a.t0=Math.atan2(ay-a.cr,ax-a.cz);let t1=Math.atan2(nx/2-a.cr,nz-a.cz);if(s>0)while(t1<=a.t0)t1+=2*Math.PI;else while(t1>=a.t0)t1-=2*Math.PI;a.t1=t1}
+  mv.push(a);x=nx;z=nz});
+ return{mv,son}};
+const nok=m=>{const u=m.g>1?Math.abs(m.t1-m.t0)*m.R:Math.hypot(m.z1-m.z0,(m.x1-m.x0)/2),n=Math.max(1,Math.ceil(u/.1)),o=[];for(let k=1;k<=n;k++){const t=k/n;if(m.g>1){const a=m.t0+(m.t1-m.t0)*t;o.push([m.cz+m.R*Math.cos(a),m.cr+m.R*Math.sin(a)])}else o.push([m.z0+(m.z1-m.z0)*t,(m.x0+(m.x1-m.x0)*t)/2])}return o};
+// Parça: her sütunun yarıçapı. sütun j, z = -(j+0.5)*DZ
+let P=new Float64Array(N).fill(R0);
+const kes=(p,m,z,r)=>{r=Math.max(0,r);if(z<AY&&r<34)return'Aynaya çarptın! Z-64\'ten öteye gitme.';const e=Math.min(N,Math.floor(-z/DZ+1e-6));let d=0,c=0;for(let j=0;j<e;j++)if(p[j]>r+.02){d=Math.max(d,p[j]-r);c++}
+ if(!c)return'';if(m.g===0)return'Takımı kırdın! G00 ile parçanın içine daldın. Keserken G01 kullan.';if(!m.mil)return'Takımı kırdın! Parça dönmüyor. Önce M03 ile iş milini çalıştır.';
+ if(c*DZ>MAXA)return'Takımı kırdın! Yandan bu kadar kalın dalınmaz. Parçaya sağdan, boydan gir.';if(d>MAXD)return`Takımı kırdın! Bu pasoda yarıçaptan ${d.toFixed(1).replace('.',',')} mm almaya çalıştın. En çok 6 mm al, kademeli git.`;
+ for(let j=0;j<e;j++)if(p[j]>r)p[j]=r;return d};
+const fark=(p,b)=>{let fz=0,az=0;for(let j=0;j<60/DZ;j++){const z=-(j+.5)*DZ,lo=Math.min(b.h(z-DZ),b.h(z+DZ),b.h(z)),hi=Math.max(b.h(z-DZ),b.h(z+DZ),b.h(z));fz=Math.max(fz,p[j]-hi);az=Math.max(az,lo-p[j])}return{fz,az}};
+// Çizim
+const cv=$('#c'),cx=cv.getContext('2d');let tk={z:EV.z,r:EV.x/2},don=0,tal=[],kirik=false,mil=false,sc=4,oz=0,oy=0;
+const Xp=z=>oz+z*sc,ciz=()=>{const W=cv.clientWidth,H=Math.round(Math.min(380,W*.7)),q=devicePixelRatio||1;if(cv.width!==Math.round(W*q)||cv.height!==Math.round(H*q)){cv.width=W*q;cv.height=H*q;cv.style.height=H+'px'}cx.setTransform(q,0,0,q,0,0);sc=Math.min(W/108,H/76);oz=W-22*sc-(W-108*sc)/2;oy=H/2+2*sc;cx.clearRect(0,0,W,H);
+ cx.strokeStyle='#17345c';cx.lineWidth=1;for(let z=-80;z<=20;z+=10){cx.beginPath();cx.moveTo(Xp(z),0);cx.lineTo(Xp(z),H);cx.stroke()}
+ const g=cx.createLinearGradient(0,oy-25*sc,0,oy+25*sc);[[0,'#76889f'],[.3,'#eef3f8'],[.55,'#b4c1d0'],[1,'#5b6c83']].forEach(a=>g.addColorStop(...a));
+ cx.fillStyle=g;cx.beginPath();cx.moveTo(Xp(-L),oy);for(let j=N-1;j>=0;j--){cx.lineTo(Xp(-(j+1)*DZ),oy-P[j]*sc);cx.lineTo(Xp(-j*DZ),oy-P[j]*sc)}for(let j=0;j<N;j++){cx.lineTo(Xp(-j*DZ),oy+P[j]*sc);cx.lineTo(Xp(-(j+1)*DZ),oy+P[j]*sc)}cx.closePath();cx.fill();
+ if(mil){cx.save();cx.clip();cx.strokeStyle='#ffffff66';cx.lineWidth=2;for(let k=0;k<3;k++){const y=Math.cos(don+k*2.1)*24*sc;if(Math.sin(don+k*2.1)>0){cx.beginPath();cx.moveTo(Xp(-L),oy+y);cx.lineTo(Xp(0),oy+y);cx.stroke()}}cx.restore()}
+ cx.fillStyle='#3c5678';cx.fillRect(Xp(-L)-8*sc,oy-34*sc,12*sc,68*sc);cx.fillStyle='#5b7aa3';for(const y of[-34,22])cx.fillRect(Xp(-L)+2*sc,oy+y*sc,(L+AY-3)*sc,12*sc);cx.fillStyle='#fff';cx.font='600 13px Barlow,Arial';cx.textAlign='left';cx.fillText('Ayna',Xp(-L)-5*sc,oy-35.5*sc+0);
+ const b=B[bo];cx.setLineDash([6,4]);cx.strokeStyle='#ff7d47';cx.lineWidth=2.5;for(const s of[-1,1]){cx.beginPath();cx.moveTo(Xp(0),oy);for(let z=0;z>=-60;z-=.25)cx.lineTo(Xp(z),oy+s*b.h(z-.001)*sc);cx.stroke()}cx.setLineDash([]);
+ cx.strokeStyle='#8fa9c9';cx.lineWidth=1;cx.setLineDash([12,4,2,4]);cx.beginPath();cx.moveTo(Xp(-L),oy);cx.lineTo(Xp(18),oy);cx.stroke();cx.setLineDash([]);
+ cx.fillStyle='#c5d4e8';cx.textAlign='center';for(let z=-60;z<=0;z+=20)cx.fillText('Z'+z,Xp(z),H-6);
+ for(const t of tal){cx.fillStyle=t.c;cx.fillRect(t.x,t.y,4,2.5)}
+ const X=Xp(tk.z),Y=oy-tk.r*sc;cx.save();cx.translate(X,Y);if(kirik)cx.rotate(.35);cx.fillStyle='#7f93ad';cx.beginPath();cx.moveTo(2*sc,-5*sc);cx.lineTo(9*sc,-5*sc);cx.lineTo(9*sc,-26*sc);cx.lineTo(1*sc,-26*sc);cx.closePath();cx.fill();cx.fillStyle='#ffc94d';cx.beginPath();cx.moveTo(0,0);cx.lineTo(7*sc,-1.2*sc);cx.lineTo(8*sc,-7*sc);cx.lineTo(.8*sc,-6*sc);cx.closePath();cx.fill();if(kirik){cx.strokeStyle='#0a1c35';cx.lineWidth=2;cx.beginPath();cx.moveTo(1*sc,-4*sc);cx.lineTo(3*sc,-2.500*sc);cx.lineTo(4*sc,-5*sc);cx.lineTo(6*sc,-2*sc);cx.stroke()}cx.restore();
+ $('#dro').textContent=`Takım: X${(tk.r*2).toFixed(1)}  Z${tk.z.toFixed(1)}   Kesik turuncu çizgi: istenen parça`};
+// Volt
+const de=(t,c='')=>{$('#say').textContent=t;$('#say').className=c;const v=$('#volt');v.className='';void v.offsetWidth;v.className=c==='k'?'kir':c==='i'?'sev':'';$('#agiz').setAttribute('d',c==='k'?'M52 61q8-7 16 0':'M52 57q8 6 16 0')};
+// Oyun
+let bo=Math.min(B.length-1,Math.max(0,get('cnc-bolum')|0)),bit=get('cnc-biten')||{},cal=0,ip=0;const kod=$('#kod');
+const num=a=>{$('#no').innerHTML=kod.value.split('\n').map((_,i)=>i===a?`<b>${i+1}</b>`:`<span>${i+1}</span>`).join('');$('#no').scrollTop=kod.scrollTop};
+const lv=()=>$('#lv').innerHTML=B.map((b,i)=>`<button id="b-${i}" data-i="${i}" class="${bit[i]?'ok':''}" aria-pressed="${i===bo}" aria-label="Bölüm ${i+1}: ${b.ad}${bit[i]?', tamamlandı':''}">${i+1}</button>`).join('');
+const sif=()=>{cal++;P.fill(R0);tk={z:EV.z,r:EV.x/2};kirik=mil=false;tal=[];$('#cal').textContent='Çalıştır';kod.readOnly=false;num();ciz()};
+const ac=(i,k)=>{bo=i;ip=0;put('cnc-bolum',i);const b=B[i];$('#ad').textContent=`${i+1}. ${b.ad}`;$('#gor').textContent=b.gor;kod.value=k??get('cnc-kod-'+i)??b.k;kod.scrollTop=0;lv();sif();de(i||bit[0]?'Kodu yaz, Çalıştır\'a bas. Ben işlerim.':'Merhaba, ben Volt! Sen kodu yaz, parçayı ben işleyeyim. Takımı kırma yeter.')};
+const son=(r)=>{const f=fark(P,B[bo]);mil=false;ciz();$('#cal').textContent='Çalıştır';kod.readOnly=false;
+ if(f.az>.2)return de(`Fazla kestin, en çok ${f.az.toFixed(1).replace('.',',')} mm içeri girmişsin. Bu parça hurda, baştan alalım.`,'k');
+ if(f.fz>.2)return de(`Takım sağlam ama parça bitmedi. Bazı yerlerde yarıçapta ${f.fz.toFixed(1).replace('.',',')} mm fazlalık var.`);
+ bit[bo]=1;put('cnc-biten',bit);lv();const h=B.every((_,i)=>bit[i]);de((h?'Beş parçanın beşi de tamam! Usta, tezgâh senindir.':'Ölçüsünde! '+(bo<4?`Sırada ${bo+2}. parça var.`:'Atladığın bölümlere de bak.'))+(r?'':' Bir de sonuna M30 yazmayı unutma.'),'i');parti()};
+const parti=()=>{if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;for(let i=0;i<40;i++){const e=document.createElement('i');e.style.cssText=`position:fixed;z-index:9;width:9px;height:14px;pointer-events:none;left:${40+Math.random()*20}vw;top:50vh;background:${['#ff7d47','#ffb08d','#8ff0ff','#fff'][i%4]}`;document.body.append(e);e.animate([{transform:'none',opacity:1},{transform:`translate(${(Math.random()-.5)*80}vw,${-20-Math.random()*30}vh) rotate(500deg)`,opacity:1,offset:.5},{transform:`translate(${(Math.random()-.5)*90}vw,50vh) rotate(1100deg)`,opacity:0}],{duration:1700,easing:'ease-out'}).onfinish=()=>e.remove()}};
+const kos=()=>{sif();const no=cal;let pr,hat=null;try{pr=oku(kod.value)}catch(e){if(!e.m)throw e;hat=e;pr={mv:e.mv,son:false}}
+ if(!pr.mv.length&&!hat){de('Program boş. Bir G00 ya da G01 satırı yaz.');return}
+ kod.readOnly=true;kod.blur();$('#cal').textContent='Durdur';{const q=cv.getBoundingClientRect();if(q.top<0||q.bottom>innerHeight*.8)cv.scrollIntoView({block:'start',behavior:'smooth'})}de('Kapağı kapattım, başlıyorum...');let a=0,n=null,k=0;
+ const bitir=(i,m)=>{kirik=/kırdın|Ayna/.test(m);mil=false;num(i);ciz();$('#cal').textContent='Çalıştır';kod.readOnly=false;de(`${i+1}. satır: ${m}`,'k')};
+ const adim=()=>{if(no!==cal)return;don+=.5;let kes_=false;
+  for(let s=0;s<(n&&pr.mv[a].g===0?14:4);s++){if(!n){if(a>=pr.mv.length){if(hat)return bitir(hat.sat,hat.m);num();return son(pr.son)}n=nok(pr.mv[a]);k=0;mil=pr.mv[a].mil;num(pr.mv[a].i);kod.scrollTop=Math.max(0,pr.mv[a].i*26-120)}
+   const[z,r]=n[k++];tk={z,r};const u=kes(P,pr.mv[a],z,r);if(typeof u==='string'&&u)return bitir(pr.mv[a].i,u);if(u)kes_=true;if(k>=n.length){n=null;a++;break}}
+  if(kes_)for(let q=0;q<2;q++)tal.push({x:Xp(tk.z),y:oy-tk.r*sc,vx:1+Math.random()*3,vy:-3*Math.random()-1,c:['#ffc94d','#dfe8f2','#ff9468'][q+(Math.random()*2|0)]});
+  tal=tal.filter(t=>(t.x+=t.vx,t.y+=t.vy+=.3,t.y<500));ciz();requestAnimationFrame(adim)};requestAnimationFrame(adim)};
+$('#cal').onclick=()=>{if(kod.readOnly){sif();de('Durdum. Kodu düzelt, yeniden deneyelim.')}else kos()};
+$('#sif').onclick=()=>{put('cnc-kod-'+bo,null);ac(bo,B[bo].k)};
+$('#ipu').onclick=()=>{const l=B[bo].i;de(l[Math.min(ip++,l.length-1)])};
+$('#lv').onclick=e=>{const i=e.target.dataset.i;if(i!==undefined){ac(+i);$('#b-'+i).focus()}};
+kod.oninput=()=>{put('cnc-kod-'+bo,kod.value);num()};kod.onscroll=()=>{$('#no').scrollTop=kod.scrollTop};kod.onkeydown=e=>{if(e.key==='Enter'&&(e.ctrlKey||e.metaKey)){e.preventDefault();kos()}};
+$('#tus').innerHTML=['G00 ','G01 ','G03 ','X','Z','-','F0.2','R','.','Sil','◀','▶'].map((t,i)=>`<button type="button" id="t-${i}" data-t="${t}" aria-label="${{'◀':'Sola git','▶':'Sağa git'}[t]||t.trim()}">${t.trim()}</button>`).join('');
+$('#tus').onpointerdown=e=>e.preventDefault();
+$('#tus').onclick=e=>{const t=e.target.dataset.t;if(!t||kod.readOnly)return;let a=kod.selectionStart,b=kod.selectionEnd;if(t==='◀'||t==='▶'){a=Math.max(0,a+(t==='▶'?1:-1));kod.setSelectionRange(a,a)}else if(t==='Sil'){if(a===b)a=Math.max(0,a-1);kod.setRangeText('',a,b,'end')}else{const o=kod.value[a-1];kod.setRangeText((/^[A-Z]/.test(t)&&o&&!/\s/.test(o)?' ':'')+t,a,b,'end')}kod.focus({preventScroll:true});kod.oninput()};
+new ResizeObserver(ciz).observe(cv.parentElement);
+// Sınama için: programı ekransız çalıştırır
+window.dene=(i,t)=>{const p=new Float64Array(N).fill(R0);let q;try{q=oku(t)}catch(e){return e.m}for(const m of q.mv)for(const[z,r]of nok(m)){const u=kes(p,m,z,r);if(typeof u==='string'&&u)return`${m.i+1}: ${u}`}const f=fark(p,B[i]);return f.az>.2?'fazla '+f.az.toFixed(2):f.fz>.2?'eksik '+f.fz.toFixed(2):'TAMAM'};window.B_=B;
+ac(bo);
+}
+</script></body></html>

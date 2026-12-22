@@ -22,6 +22,7 @@ canvas{scroll-margin-top:10px;display:block;width:100%;border-radius:12px;backgr
 #kod{font:inherit;color:#fff;background:transparent;border:0;resize:none;padding:10px;height:300px;width:100%;white-space:pre;overflow:auto;text-transform:uppercase}#kod:focus-visible{outline-offset:-3px}
 @media(max-width:899px){#no,#kod{height:236px!important}}
 #tus{display:grid;grid-template-columns:repeat(6,1fr);gap:6px;margin-top:8px}#tus button{padding:4px 0;min-height:44px;background:#1c4275;border:0}
+#bel{width:100%;margin-top:10px;background:#d3f3e2;color:#12305a;border:0}#bel[hidden]{display:none}
 .bt{display:grid;grid-template-columns:2fr 1fr 1fr;gap:8px;margin-top:10px}#cal{background:#ffb08d;color:#12305a;border:0}
 details{margin-top:14px;border-top:1px solid #2b5088;padding-top:8px}summary{cursor:pointer;font-weight:600;min-height:44px;display:flex;align-items:center}dl{display:grid;grid-template-columns:auto 1fr;gap:6px 14px;margin:0}dt{font-weight:700;color:#ffb08d}dd{margin:0}
 .uy{border:1.5px solid #ffb08d;border-radius:10px;padding:10px 14px;margin-top:16px}
@@ -43,12 +44,15 @@ details{margin-top:14px;border-top:1px solid #2b5088;padding-top:8px}summary{cur
 <div><h2 id="ad"></h2><p id="gor"></p>
 <div id="ed"><div id="no" aria-hidden="true"></div><textarea id="kod" spellcheck="false" autocapitalize="characters" autocomplete="off" aria-label="G kodu programı"></textarea></div>
 <div id="tus" aria-label="Hızlı tuşlar"></div>
+<button id="bel" hidden>Belgeni al</button>
 <div class="bt"><button id="cal">Çalıştır</button><button id="ipu">İpucu</button><button id="sif">Baştan</button></div>
 </div></main>
 <details><summary>Kodlar ne işe yarar?</summary><dl><dt>G00</dt><dd>Hızlı git. Parçaya değmeden yaklaşmak için.</dd><dt>G01</dt><dd>Keserek düz ilerle. F ister.</dd><dt>G02 / G03</dt><dd>Yay çizerek kes. R yarıçaptır. Bu tezgâhta dışa bombeli köşe G03 ile işlenir.</dd><dt>X</dt><dd>Çap ölçüsü. X40, takımı 40 mm çapa götürür.</dd><dt>Z</dt><dd>Boy ölçüsü. Parçanın alnı Z0, aynaya doğru eksi.</dd><dt>F</dt><dd>İlerleme, mm/devir. Örnek: F0.2</dd><dt>S, M03</dt><dd>Devir ve iş milini döndür.</dd><dt>M30</dt><dd>Program sonu.</dd></dl>
 <p class="m">Kurallar: Parça 50 mm çapında. Bir pasoda yarıçaptan en çok 6 mm alınır (çapta 12 mm). Z-64'ten sonrası aynadır.</p></details>
+<p><a href="devre.html">Volt'un öbür oyunu: devre kur</a></p>
 <p class="uy"><b>Bu bir oyun.</b> Gerçek tezgâhın takım, devir ve bağlama kuralları burada sadeleştirildi. Buradaki programı hocanız onaylamadan gerçek tezgâhta çalıştırmayın.</p>
 </div>
+<script src="belge.js"></script>
 <script>
 {
 const $=s=>document.querySelector(s),get=k=>{try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}},put=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
@@ -110,13 +114,13 @@ const de=(t,c='')=>{$('#say').textContent=t;$('#say').className=c;const v=$('#vo
 // Oyun
 let bo=Math.min(B.length-1,Math.max(0,get('cnc-bolum')|0)),bit=get('cnc-biten')||{},cal=0,ip=0;const kod=$('#kod');
 const num=a=>{$('#no').innerHTML=kod.value.split('\n').map((_,i)=>i===a?`<b>${i+1}</b>`:`<span>${i+1}</span>`).join('');$('#no').scrollTop=kod.scrollTop};
-const lv=()=>$('#lv').innerHTML=B.map((b,i)=>`<button id="b-${i}" data-i="${i}" class="${bit[i]?'ok':''}" aria-pressed="${i===bo}" aria-label="Bölüm ${i+1}: ${b.ad}${bit[i]?', tamamlandı':''}">${i+1}</button>`).join('');
+const lv=()=>{$('#bel').hidden=!B.every((_,i)=>bit[i]);$('#lv').innerHTML=B.map((b,i)=>`<button id="b-${i}" data-i="${i}" class="${bit[i]?'ok':''}" aria-pressed="${i===bo}" aria-label="Bölüm ${i+1}: ${b.ad}${bit[i]?', tamamlandı':''}">${i+1}</button>`).join('')};
 const sif=()=>{cal++;P.fill(R0);tk={z:EV.z,r:EV.x/2};kirik=mil=false;tal=[];$('#cal').textContent='Çalıştır';kod.readOnly=false;num();ciz()};
 const ac=(i,k)=>{bo=i;ip=0;put('cnc-bolum',i);const b=B[i];$('#ad').textContent=`${i+1}. ${b.ad}`;$('#gor').textContent=b.gor;kod.value=k??get('cnc-kod-'+i)??b.k;kod.scrollTop=0;lv();sif();de(i||bit[0]?'Kodu yaz, Çalıştır\'a bas. Ben işlerim.':'Merhaba, ben Volt! Sen kodu yaz, parçayı ben işleyeyim. Takımı kırma yeter.')};
 const son=(r)=>{const f=fark(P,B[bo]);mil=false;ciz();$('#cal').textContent='Çalıştır';kod.readOnly=false;
  if(f.az>.2)return de(`Fazla kestin, en çok ${f.az.toFixed(1).replace('.',',')} mm içeri girmişsin. Bu parça hurda, baştan alalım.`,'k');
  if(f.fz>.2)return de(`Takım sağlam ama parça bitmedi. Bazı yerlerde yarıçapta ${f.fz.toFixed(1).replace('.',',')} mm fazlalık var.`);
- bit[bo]=1;put('cnc-biten',bit);lv();const h=B.every((_,i)=>bit[i]);de((h?'Beş parçanın beşi de tamam! Usta, tezgâh senindir.':'Ölçüsünde! '+(bo<4?`Sırada ${bo+2}. parça var.`:'Atladığın bölümlere de bak.'))+(r?'':' Bir de sonuna M30 yazmayı unutma.'),'i');parti()};
+ bit[bo]=1;put('cnc-biten',bit);lv();const h=B.every((_,i)=>bit[i]);de((h?'Beş parçanın beşi de tamam! Aşağıdan belgeni al, usta.':'Ölçüsünde! '+(bo<4?`Sırada ${bo+2}. parça var.`:'Atladığın bölümlere de bak.'))+(r?'':' Bir de sonuna M30 yazmayı unutma.'),'i');parti()};
 const parti=()=>{if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;for(let i=0;i<40;i++){const e=document.createElement('i');e.style.cssText=`position:fixed;z-index:9;width:9px;height:14px;pointer-events:none;left:${40+Math.random()*20}vw;top:50vh;background:${['#ff7d47','#ffb08d','#8ff0ff','#fff'][i%4]}`;document.body.append(e);e.animate([{transform:'none',opacity:1},{transform:`translate(${(Math.random()-.5)*80}vw,${-20-Math.random()*30}vh) rotate(500deg)`,opacity:1,offset:.5},{transform:`translate(${(Math.random()-.5)*90}vw,50vh) rotate(1100deg)`,opacity:0}],{duration:1700,easing:'ease-out'}).onfinish=()=>e.remove()}};
 const kos=()=>{sif();const no=cal;let pr,hat=null;try{pr=oku(kod.value)}catch(e){if(!e.m)throw e;hat=e;pr={mv:e.mv,son:false}}
  if(!pr.mv.length&&!hat){de('Program boş. Bir G00 ya da G01 satırı yaz.');return}
@@ -127,6 +131,7 @@ const kos=()=>{sif();const no=cal;let pr,hat=null;try{pr=oku(kod.value)}catch(e)
    const[z,r]=n[k++];tk={z,r};const u=kes(P,pr.mv[a],z,r);if(typeof u==='string'&&u)return bitir(pr.mv[a].i,u);if(u)kes_=true;if(k>=n.length){n=null;a++;break}}
   if(kes_)for(let q=0;q<2;q++)tal.push({x:Xp(tk.z),y:oy-tk.r*sc,vx:1+Math.random()*3,vy:-3*Math.random()-1,c:['#ffc94d','#dfe8f2','#ff9468'][q+(Math.random()*2|0)]});
   tal=tal.filter(t=>(t.x+=t.vx,t.y+=t.vy+=.3,t.y<500));ciz();requestAnimationFrame(adim)};requestAnimationFrame(adim)};
+$('#bel').onclick=()=>belge('Volt onaylı CNC operatörü','beş parçayı takımı kırarak da olsa ölçüsünde işledi');
 $('#cal').onclick=()=>{if(kod.readOnly){sif();de('Durdum. Kodu düzelt, yeniden deneyelim.')}else kos()};
 $('#sif').onclick=()=>{put('cnc-kod-'+bo,null);ac(bo,B[bo].k)};
 $('#ipu').onclick=()=>{const l=B[bo].i;de(l[Math.min(ip++,l.length-1)])};

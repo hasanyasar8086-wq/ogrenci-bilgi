@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Volt'la devre kur</title>
+<meta name="description" content="Pil, direnç, LED ve anahtarları bağlayarak oynanan devre kurma oyunu. Aksaray Üniversitesi Ortaköy MYO, Elektronik ve Otomasyon Bölümü.">
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}body{margin:0;background:#12305a;color:#fff;font:17px/1.45 Barlow,Arial,sans-serif;overflow-x:clip}
+.w{max-width:1160px;margin:auto;padding:18px max(16px,3vw) 40px}a{color:#ffb08d}
+h1{font-size:clamp(30px,6vw,42px);line-height:1.05;margin:8px 0 14px}h2{font-size:22px;margin:0 0 4px;line-height:1.15}p{margin:6px 0;max-width:70ch}
+button{font:600 16px/1.2 Barlow,Arial,sans-serif;min-height:46px;border-radius:8px;border:1.5px solid #7f9cc2;background:transparent;color:#fff;padding:8px 14px;cursor:pointer}
+button:disabled{opacity:.45;cursor:default}:focus-visible{outline:3px solid #ffb08d;outline-offset:2px}.m{color:#c5d4e8;font-size:15px}
+#lv{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin-bottom:14px}#lv button{padding:6px 2px}#lv [aria-pressed=true]{background:#fff;color:#12305a;border-color:#fff}#lv .ok::after{content:" ✓";color:#ffb08d}#lv [aria-pressed=true].ok::after{color:#b8431a}
+main{display:grid;gap:18px}@media(min-width:900px){main{grid-template-columns:3fr 2fr;align-items:start}}
+#vr{display:flex;gap:14px;align-items:center;margin-top:12px}#volt{flex:none;width:76px}#volt svg{display:block;width:100%;overflow:visible}
+#say{position:relative;margin:0;background:#fff;color:#14253a;padding:11px 15px;border-radius:12px;font-weight:500;flex:1}#say::before{content:"";position:absolute;left:-8px;top:calc(50% - 8px);border:8px solid transparent;border-left:0;border-right-color:#fff}
+#say.k{background:#ffd9c9}#say.k::before{border-right-color:#ffd9c9}#say.i{background:#d3f3e2}#say.i::before{border-right-color:#d3f3e2}
+.arm{transform-origin:100px 88px}.sev .arm{animation:wv .3s 6 alternate}.kir svg{animation:sh .08s 8 alternate}@keyframes wv{to{transform:rotate(24deg)}}@keyframes sh{from{transform:translateX(-4px)}to{transform:translateX(4px)}}
+#bel{width:100%;margin-top:10px;background:#d3f3e2;color:#12305a;border:0}#bel[hidden]{display:none}
+.bt{display:grid;grid-template-columns:2fr 1fr 1fr;gap:8px;margin-top:10px}#cal{background:#ffb08d;color:#12305a;border:0}
+details{margin-top:14px;border-top:1px solid #2b5088;padding-top:8px}summary{cursor:pointer;font-weight:600;min-height:44px;display:flex;align-items:center}dl{display:grid;grid-template-columns:auto 1fr;gap:6px 14px;margin:0}dt{font-weight:700;color:#ffb08d}dd{margin:0}
+.uy{border:1.5px solid #ffb08d;border-radius:10px;padding:10px 14px;margin-top:16px}
+@media(prefers-reduced-motion:reduce){*{animation:none!important}}
+
+#s{display:block;width:100%;max-height:74vh;border-radius:12px;background:#f3efe6;touch-action:none;user-select:none;-webkit-user-select:none;scroll-margin-top:10px}#s text{font:600 12px Barlow,Arial;fill:#14253a}
+.u{cursor:pointer;outline:none}.u .n{fill:#fff;stroke:#12305a;stroke-width:2.500}.u:focus-visible .n,.u.sec .n{fill:#ff7d47}.u .h{fill:transparent}.an{cursor:pointer;outline:none}.an:focus-visible rect{stroke:#b8431a;stroke-width:3}
+.tel{fill:none;stroke-width:5;stroke-linecap:round;cursor:pointer}.th{fill:none;stroke:transparent;stroke-width:20;cursor:pointer}
+</style></head><body><div class="w">
+<a href="./">Öğrenci bilgi sayfasına dön</a>
+<h1>Volt'la devre kur</h1>
+<div id="lv" role="group" aria-label="Bölüm seçin"></div>
+<main><div><svg id="s" viewBox="0 0 360 330" role="group" aria-label="Devre tahtası"></svg>
+<p class="m">Bağlamak için bir uca, sonra öbür uca dokun ya da sürükle. Silmek için kabloya dokun.</p></div>
+<div><h2 id="ad"></h2><p id="gor"></p>
+<div class="bt"><button id="cal">Gücü ver</button><button id="ipu">İpucu</button><button id="sif">Baştan</button></div>
+<button id="bel" hidden>Belgeni al</button>
+<div id="vr"><div id="volt"><svg viewBox="0 0 120 130" aria-hidden="true">
+<g class="arm"><path d="M100 88q14-6 12-26" fill="none" stroke="#8fa9c9" stroke-width="8" stroke-linecap="round"/><circle cx="112" cy="58" r="8" fill="#ffb08d"/></g>
+<path d="M20 88q-12 8-10 22" fill="none" stroke="#8fa9c9" stroke-width="8" stroke-linecap="round"/><circle cx="10" cy="112" r="8" fill="#ffb08d"/>
+<path d="M60 26V12" stroke="#8fa9c9" stroke-width="5"/><circle class="led" cx="60" cy="9" r="7" fill="#ffb08d"/>
+<rect x="26" y="78" width="68" height="46" rx="12" fill="#c9d8ea"/><path d="M26 108h68v4a12 12 0 0 1-12 12H38a12 12 0 0 1-12-12z" fill="#a9bdd6"/>
+<path d="M64 84 50 102h9l-3 15 15-20h-9z" fill="#b8431a"/>
+<rect x="14" y="24" width="92" height="52" rx="16" fill="#e6eef8"/><rect x="24" y="34" width="72" height="32" rx="10" fill="#0a1c35"/>
+<g class="eye" fill="#8ff0ff"><circle cx="44" cy="48" r="6"/><circle cx="76" cy="48" r="6"/></g><path id="agiz" d="M52 57q8 6 16 0" fill="none" stroke="#8ff0ff" stroke-width="3" stroke-linecap="round"/></svg></div><p id="say" aria-live="polite"></p></div>
+<p class="m" id="olc"></p></div></main>
+<details><summary>Parçalar ne işe yarar?</summary><dl><dt>Pil</dt><dd>Devreyi besler. Burada 9 V.</dd><dt>Direnç</dt><dd>Akımı sınırlar. Renk şeritleri değerini gösterir.</dd><dt>LED</dt><dd>Tek yönde yanar. Uzun bacak artıdır (+). Üzerinde yaklaşık 2 V kalır, bu oyunda 5 ile 25 mA arasında güzel yanar, 40 mA'i geçince patlar.</dd><dt>Anahtar</dt><dd>Devreyi açıp kapatır. Üstüne dokununca konum değiştirir.</dd></dl>
+<p>Direnç hesabı: <b>R = (pil gerilimi - LED gerilimi) / akım</b>. Örnek: (9 - 2) / 0,015 = 467 Ω, en yakını 470 Ω.</p></details>
+<p><a href="cnc.html">Volt'un öbür oyunu: parça işlet</a></p>
+<p class="uy"><b>Bu bir oyun.</b> Gerçek devreyi pille ve düşük gerilimle kurun. Şebeke gerilimine (230 V) bağlı hiçbir şeyi hocanız olmadan açmayın, ellemeyin.</p>
+</div>
+<script src="belge.js"></script>
+<script>
+{
+const $=s=>document.querySelector(s),get=k=>{try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}},put=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
+const VP=9,VF=2,RD=5;
+// Parça: [tür, x, y, değer]. Uçlar "parça.uç" diye adlanır: P.+ P.- R1.1 L1.+ A1.1; V1.o ortak, V1.a / V1.b çıkış
+const B=[
+{ad:'İlk ışık',gor:'LED\'i yak. Pil, direnç ve LED tek bir halka olmalı. LED\'in uzun bacağı artı (+) tarafa bakar.',p:{P:['pil',180,292],R1:['r',88,130,390],L1:['led',268,100]},i:['Akım pilin artısından çıkar, dirençten ve LED\'den geçip pilin eksisine döner.','Pil + ucunu dirence, direncin öbür ucunu LED\'in uzun bacağına, kısa bacağı pilin eksisine bağla.'],c:[['P.+','R1.2'],['R1.1','L1.+'],['L1.-','P.-']],t:s=>{const a=s({});return a.h||(a.L.L1>=5?'':a.n)}},
+{ad:'Hangi direnç?',gor:'Üç dirençten yalnızca biri doğru. Hesapla, seç ve LED\'i güvenle yak.',p:{P:['pil',180,292],R1:['r',88,50,47],R2:['r',88,120,470],R3:['r',88,190,47000],L1:['led',268,100]},i:['R = (9 - 2) / akım. LED için 15 mA, yani 0,015 A hedefle.','7 / 0,015 = 467. En yakın direnç 470 Ω.'],c:[['P.+','R2.2'],['R2.1','L1.+'],['L1.-','P.-']],t:s=>{const a=s({});return a.h||(a.L.L1>=5?'':a.L.L1>.05?'Işık çok sönük, neredeyse görünmüyor. Direnç fazla büyük, akım geçemiyor.':a.n)}},
+{ad:'Aç kapa',gor:'LED anahtar kapalıyken yansın, açıkken sönsün.',p:{P:['pil',180,292],A1:['an',88,60],R1:['r',88,165,470],L1:['led',268,100]},i:['Anahtar da halkanın bir parçası olmalı, yan yol olmamalı.','Pil +, anahtar, direnç, LED uzun bacak, LED kısa bacak, pil - sırasıyla bağla.'],c:[['P.+','A1.2'],['A1.1','R1.1'],['R1.2','L1.+'],['L1.-','P.-']],
+ t:s=>{let a=s({A1:0},'Anahtar açık');if(a.h)return a.h;const ac=a.L.L1>=.5;a=s({A1:1},'Anahtar kapalı');if(a.h)return a.h;if(a.L.L1<5)return a.n;return ac?'LED anahtar açıkken de yanıyor. Anahtarı atlayan bir yol var.':''}},
+{ad:'Biri sönse de',gor:'İki LED de yansın. Biri bozulup çıkarılsa bile öteki yanmaya devam etsin.',p:{P:['pil',180,296],R1:['r',84,62,470],R2:['r',84,172,470],L1:['led',262,52],L2:['led',262,166]},i:['Seri bağlarsan biri çıkınca ikisi de söner. Paralel düşün.','Her LED\'in kendi direnci olsun. İki kolu da pilin artısı ile eksisi arasına bağla.'],c:[['P.+','R1.2'],['P.+','R2.2'],['R1.1','L1.+'],['R2.1','L2.+'],['L1.-','P.-'],['L2.-','P.-']],
+ t:s=>{let a=s({},'İkisi de takılı');if(a.h)return a.h;if(a.L.L1<5||a.L.L2<5)return a.L.L1>=5||a.L.L2>=5?'Yalnızca biri yanıyor. Öteki kolu da tamamla.':a.n;a=s({yok:'L1'},'1. LED çıkarıldı');if(a.h)return a.h;if(a.L.L2<5)return'1. LED\'i çıkardım, ikincisi de söndü. Bu seri bağlantı, paralel gerek.';a=s({yok:'L2'},'2. LED çıkarıldı');return a.h||(a.L.L1<5?'2. LED\'i çıkardım, birincisi de söndü. Bu seri bağlantı, paralel gerek.':'')}},
+{ad:'Usta işi: merdiven lambası',gor:'Aşağıdaki ve yukarıdaki anahtarın her biri lambayı tek başına açıp kapatabilsin.',p:{P:['pil',180,298],V1:['va',78,64],V2:['vb',282,64],R1:['r',88,190,470],L1:['led',268,160]},i:['Buna vaviyen bağlantı denir. İki anahtarın çıkışları birbirine iki ayrı kabloyla bağlanır.','V1\'in üst ucu V2\'nin üst ucuna, alt ucu alt ucuna. Ortak uçlardan biri dirence, öbürü LED\'e gider.'],c:[['P.+','R1.2'],['R1.1','V1.o'],['V1.a','V2.a'],['V1.b','V2.b'],['V2.o','L1.+'],['L1.-','P.-']],
+ t:s=>{const f=[];for(const[a,b]of[[0,0],[1,0],[1,1],[0,1]]){const q=s({V1:a,V2:b},`Alt anahtar ${a?'aşağı':'yukarı'}, üst anahtar ${b?'aşağı':'yukarı'}`);if(q.h)return q.h;if(q.L.L1>.5&&q.L.L1<5)return'Işık çok sönük.';f.push([q.L.L1>=5,q.n])}const y=f.map(x=>x[0]);if(!y.includes(true))return f[0][1];return y[0]!==y[1]&&y[1]!==y[2]&&y[2]!==y[3]&&y[3]!==y[0]?'':'Bir anahtar bazı durumlarda lambayı değiştiremiyor. İki anahtar arasına iki ayrı kablo gerekir.'}}];
+const RK=['#111','#6b3f1d','#d0021b','#f5820b','#f8d90f','#1f9d3a','#2458c9','#8a3fc0','#8b8f95','#fff'],oh=v=>v>=1000?v/1000+' kΩ':v+' Ω';
+const uc=(k,p)=>{const[t,x,y]=p;return t==='pil'?{[k+'.-']:[x-86,y],[k+'.+']:[x+86,y]}:t==='r'||t==='an'?{[k+'.1']:[x-52,y],[k+'.2']:[x+52,y]}:t==='led'?{[k+'.-']:[x-25,y+50],[k+'.+']:[x+25,y+58]}:t==='va'?{[k+'.o']:[x-48,y],[k+'.a']:[x+40,y-25],[k+'.b']:[x+40,y+25]}:{[k+'.o']:[x+48,y],[k+'.a']:[x-40,y-25],[k+'.b']:[x-40,y+25]}};
+// Çözücü: düğüm gerilimleri. LED iletimde (2 V + 5 Ω) ya da kesimde kabul edilip tutarlı durum aranır
+const coz=(p,tel,d)=>{const ata={},bul=a=>ata[a]===a?a:ata[a]=bul(ata[a]);for(const k in p)for(const u in uc(k,p[k]))ata[u]=u;for(const[a,b]of tel)ata[bul(a)]=bul(b);
+ const ky=Object.keys(ata),dg=[...new Set(ky.map(bul))],ix=Object.fromEntries(dg.map((x,i)=>[x,i])),N=dg.length,no=u=>ix[bul(u)],led=Object.keys(p).filter(k=>p[k][0]==='led'&&d.yok!==k);let son=null;
+ for(let m=0;m<1<<led.length;m++){const A=Array.from({length:N},()=>new Float64Array(N+1)),g=(a,b,R,E=0)=>{const G=1/R;A[a][a]+=G;A[b][b]+=G;A[a][b]-=G;A[b][a]-=G;A[a][N]+=E*G;A[b][N]-=E*G};
+  for(let i=0;i<N;i++)A[i][i]+=1e-10;A[no('P.-')][no('P.-')]+=1;g(no('P.+'),no('P.-'),.5,VP);
+  for(const k in p){const[t,,,v]=p[k];if(t==='r')g(no(k+'.1'),no(k+'.2'),v);if(t==='an'&&d[k])g(no(k+'.1'),no(k+'.2'),.01);if(t==='va'||t==='vb')g(no(k+'.o'),no(k+(d[k]?'.b':'.a')),.01)}
+  led.forEach((k,i)=>m>>i&1?g(no(k+'.+'),no(k+'.-'),RD,VF):g(no(k+'.+'),no(k+'.-'),1e8));
+  for(let i=0;i<N;i++){let q=i;for(let j=i;j<N;j++)if(Math.abs(A[j][i])>Math.abs(A[q][i]))q=j;[A[i],A[q]]=[A[q],A[i]];for(let j=0;j<N;j++)if(j!==i){const f=A[j][i]/A[i][i];if(f)for(let k=i;k<=N;k++)A[j][k]-=f*A[i][k]}}
+  const V=A.map((r,i)=>r[N]/r[i]),U=u=>V[no(u)],L={},T={};let ok=true;led.forEach((k,i)=>{const v=U(k+'.+')-U(k+'.-');T[k]=v;if(m>>i&1){L[k]=(v-VF)/RD*1000;if(L[k]<-1e-6)ok=false}else{L[k]=0;if(v>VF+1e-6)ok=false}});
+  if(ok){son={L,T,I:(VP-(U('P.+')-U('P.-')))/.5};break}}
+ return son};
+const yorum=(p,tel,d)=>{const q=coz(p,tel,d);if(!q)return{L:{},h:'Bu devreyi çözemedim, baştan dene.'};q.h=q.n='';for(const k in q.L)if(q.L[k]>40){q.pat=k;q.h=q.L[k]>400?'LED patladı! Direnci unuttun, akımı sınırlayan bir şey yok.':`LED patladı! İçinden ${Math.round(q.L[k])} mA geçti. Daha büyük direnç gerek.`}
+ if(!q.h&&q.I>.5){q.kisa=1;q.h='Kısa devre! Pilin artısı ile eksisi doğrudan birleşti. Gerçekte pil ve kablolar ısınır, yakabilir.'}
+ if(!q.h){const b=Object.keys(q.L).find(k=>q.L[k]>25);if(b)q.h='LED fazla akımla çalışıyor, çabuk bozulur. Direnci büyüt.'}
+ q.n=Object.values(q.T).some(v=>v<-1)?'LED ters bağlı. Uzun bacak artı (+) tarafa gelmeli.':'Işık yok. Halka bir yerde kopuk, kabloları tek tek izle.';return q};
+// Çizim
+let bo=Math.min(4,Math.max(0,get('dev-bolum')|0)),bit=get('dev-biten')||{},tel=[],du={},sec=null,ip=0,gos=null,no=0;const s=$('#s'),RT=['#d0021b','#1f6fd0','#1f9d3a','#e08a00','#8a3fc0','#0a1c35'];
+const par=(k,p)=>{const[t,x,y,v]=p,yan=gos?.L?.[k]||0;
+ if(t==='pil')return`<rect x="${x-60}" y="${y-23}" width="120" height="46" rx="6" fill="#12305a"/><rect x="${x+18}" y="${y-23}" width="42" height="46" rx="6" fill="#d9772b"/><rect x="${x+60}" y="${y-9}" width="7" height="18" fill="#8b8f95"/><path d="M${x-86} ${y}h26M${x+67} ${y}h19" stroke="#8b8f95" stroke-width="4"/><text x="${x-20}" y="${y+6}" text-anchor="middle" style="fill:#fff;font-size:17px">9 V</text><text x="${x-52}" y="${y+7}" style="fill:#fff;font-size:20px">-</text><text x="${x+34}" y="${y+7}" style="fill:#fff;font-size:20px">+</text>`;
+ if(t==='r'){const e=Math.floor(Math.log10(v))-1,m=Math.round(v/10**e),c=[Math.floor(m/10),m%10,e].map((n,i)=>`<rect x="${x-20+i*11}" y="${y-11}" width="6" height="22" fill="${RK[n]}"/>`).join('');return`<path d="M${x-52} ${y}h104" stroke="#8b8f95" stroke-width="4"/><rect x="${x-30}" y="${y-11}" width="60" height="22" rx="9" fill="#dcc08e"/>${c}<rect x="${x+18}" y="${y-11}" width="5" height="22" fill="#c9a227"/><text x="${x}" y="${y-17}" text-anchor="middle">${oh(v)}</text>`}
+ if(t==='led'){if(gos?.yok===k)return`<text x="${x}" y="${y}" text-anchor="middle" style="fill:#b8431a">çıkarıldı</text>`;const pt=gos?.pat===k,a=Math.min(1,yan/12);return`${a>.02&&!pt?`<circle cx="${x}" cy="${y-6}" r="${26+a*20}" fill="#ff3b30" opacity="${.12+a*.3}"/>`:''}<path d="M${x-9} ${y+16}V${y+34}L${x-25} ${y+50}M${x+9} ${y+16}V${y+34}L${x+25} ${y+58}" fill="none" stroke="#8b8f95" stroke-width="4"/><path d="M${x-18} ${y+12}V${y-10}a18 18 0 0 1 36 0V${y+12}z" fill="${pt?'#2b2b2b':yan>.3?`rgb(255,${Math.round(90+a*60)},${Math.round(80+a*50)})`:'#b5473f'}"/><rect x="${x-22}" y="${y+10}" width="44" height="8" rx="3" fill="${pt?'#2b2b2b':'#8f2f28'}"/>${pt?`<path d="M${x-12} ${y-20}l8 10-7 6 12 12M${x+14} ${y-22}l-7 12 8 8" fill="none" stroke="#f3efe6" stroke-width="3"/>`:`<path d="M${x-9} ${y-12}q3-9 11-9" fill="none" stroke="#fff" stroke-width="3" opacity=".7"/>`}<text x="${x+42}" y="${y+52}" style="font-size:16px">+</text>`}
+ const on=(gos?.d??du)[k];
+ if(t==='an')return`<g class="an" data-a="${k}" tabindex="0" role="button" aria-label="Anahtar, ${on?'kapalı':'açık'}"><rect x="${x-36}" y="${y-30}" width="72" height="44" rx="8" fill="#fff" stroke="#9fb0c6"/><path d="M${x-52} ${y}h30M${x+22} ${y}h30" stroke="#8b8f95" stroke-width="4"/><path d="M${x-22} ${y}L${on?`${x+22} ${y}`:`${x+16} ${y-22}`}" stroke="#b8431a" stroke-width="6" stroke-linecap="round"/><circle cx="${x-22}" cy="${y}" r="5" fill="#12305a"/><circle cx="${x+22}" cy="${y}" r="5" fill="#12305a"/></g><text x="${x}" y="${y+30}" text-anchor="middle">anahtar ${on?'kapalı':'açık'}</text>`;
+ const q=t==='va'?1:-1;return`<g class="an" data-a="${k}" tabindex="0" role="button" aria-label="${t==='va'?'Alt':'Üst'} anahtar, ${on?'aşağı':'yukarı'}"><rect x="${x-30}" y="${y-38}" width="60" height="76" rx="8" fill="#fff" stroke="#9fb0c6"/><path d="M${x-48*q} ${y}h${28*q}M${x+18*q} ${y-25}h${22*q}M${x+18*q} ${y+25}h${22*q}" stroke="#8b8f95" stroke-width="4"/><path d="M${x-20*q} ${y}L${x+18*q} ${y+(on?25:-25)}" stroke="#b8431a" stroke-width="6" stroke-linecap="round"/><circle cx="${x-20*q}" cy="${y}" r="5" fill="#12305a"/></g><text x="${x}" y="${y+54}" text-anchor="middle">${t==='va'?'alt kat':'üst kat'}</text>`};
+const AD={pil:'Pil',r:'Direnç',led:'LED',an:'Anahtar',va:'Alt anahtar',vb:'Üst anahtar'};
+const yer=()=>{const o={};for(const k in B[bo].p)Object.assign(o,uc(k,B[bo].p[k]));return o},egri=(a,b)=>{const dx=b[0]-a[0],dy=b[1]-a[1],e=Math.min(26,Math.hypot(dx,dy)*.16);return`M${a[0]} ${a[1]}Q${(a[0]+b[0])/2-(dy>0?-e:e)*.6} ${(a[1]+b[1])/2+e} ${b[0]} ${b[1]}`};
+const ciz=()=>{const p=B[bo].p,U=yer();let h='';for(let x=15;x<360;x+=15)for(let y=15;y<330;y+=15)h+=`<circle cx="${x}" cy="${y}" r="1" fill="#cfc7b4"/>`;for(const k in p)h+=par(k,p[k]);
+ tel.forEach(([a,b],i)=>{const d=egri(U[a],U[b]);h+=`<path class="tel" d="${d}" stroke="${RT[i%6]}"/><path class="th" data-t="${i}" d="${d}"/>`});h+='<path id="gec" class="tel" stroke="#ff7d47" stroke-dasharray="7 9" style="pointer-events:none"/>';
+ for(const u in U){const[x,y]=U[u],[k,w]=u.split('.');h+=`<g class="u${sec===u?' sec':''}" data-u="${u}" tabindex="0" role="button" aria-label="${AD[p[k][0]]}${p[k][3]?' '+oh(p[k][3]):''} ${{'+':'artı','-':'eksi',o:'ortak',a:'üst çıkış',b:'alt çıkış'}[w]||w+'.'} uç"><circle class="h" cx="${x}" cy="${y}" r="22"/><circle class="n" cx="${x}" cy="${y}" r="8"/></g>`}s.innerHTML=h};
+const de=(t,c='')=>{$('#say').textContent=t;$('#say').className=c;const v=$('#volt');v.className='';void v.offsetWidth;v.className=c==='k'?'kir':c==='i'?'sev':'';$('#agiz').setAttribute('d',c==='k'?'M52 61q8-7 16 0':'M52 57q8 6 16 0')};
+const kapat=()=>{no++;gos=null;$('#olc').textContent='';$('#cal').disabled=false},kay=()=>put('dev-tel-'+bo,tel);
+const lv=()=>{$('#bel').hidden=!B.every((_,i)=>bit[i]);$('#lv').innerHTML=B.map((b,i)=>`<button id="b-${i}" data-i="${i}" class="${bit[i]?'ok':''}" aria-pressed="${i===bo}" aria-label="Bölüm ${i+1}: ${b.ad}${bit[i]?', tamamlandı':''}">${i+1}</button>`).join('')};
+const ac=i=>{bo=i;ip=0;sec=null;du={};kapat();put('dev-bolum',i);const U=yer();tel=(get('dev-tel-'+i)||[]).filter(t=>U[t[0]]&&U[t[1]]);$('#ad').textContent=`${i+1}. ${B[i].ad}`;$('#gor').textContent=B[i].gor;lv();ciz();de(i||bit[0]?'Kabloları bağla, sonra Gücü ver.':'Merhaba, yine ben Volt! Kabloları sen bağla, gücü ben vereyim. Kaşlarımı yakma yeter.')};
+const bag=(a,b)=>{kapat();const i=tel.findIndex(t=>t.includes(a)&&t.includes(b));if(i<0)tel.push([a,b]);sec=null;kay();ciz()};
+const sina=(p,t,b)=>{const ad=[];const m=b.t((d,e)=>{const q=yorum(p,t,d);ad.push({...q,d,yok:d.yok,e});return q});return{m,ad}};
+const guc=()=>{kapat();const b=B[bo];if(!tel.length){de('Henüz kablo yok. Bir uca dokun, sonra öbürüne.');return}const n=no,{m,ad}=sina(b.p,tel,b);sec=null;$('#cal').disabled=true;const r=s.getBoundingClientRect();if(r.top<0||r.bottom>innerHeight)s.scrollIntoView({block:'start',behavior:'smooth'});let i=0;
+ const g=()=>{if(n!==no)return;gos=ad[i++];ciz();const l=Object.entries(gos.L).filter(x=>x[1]>.05).map(([k,v])=>`${k.replace('L','')}. LED ${v>=10?Math.round(v):v.toFixed(1).replace('.',',')} mA`).join(', ');$('#olc').textContent=(gos.e?gos.e+'. ':'')+(l?'Akım: '+l:gos.kisa?'Pil akımı çok yüksek':'Akım geçmiyor');
+  if(gos.pat)patla(b.p[gos.pat]);if(i<ad.length){if(gos.e)de(gos.e+'...');setTimeout(g,1100);return}
+  setTimeout(()=>{if(n!==no)return;$('#cal').disabled=false;if(m)return de(m,'k');{const t=a=>Object.values(a.L).reduce((x,y)=>x+y,0);gos=ad.reduce((a,b)=>Object.keys(b.L).length>Object.keys(a.L).length||Object.keys(b.L).length===Object.keys(a.L).length&&t(b)>t(a)?b:a);ciz();$('#olc').textContent='Akım: '+Object.entries(gos.L).map(([k,v])=>`${k.replace('L','')}. LED ${Math.round(v)} mA`).join(', ')}bit[bo]=1;put('dev-biten',bit);lv();de(B.every((_,j)=>bit[j])?'Beş devrenin beşi de tamam! Belgeni al, usta.':bo<4?`Işıl ışıl! Sırada ${bo+2}. devre var.`:'Işıl ışıl! Atladığın bölümlere de bak.','i');uc_(40,innerWidth/2,innerHeight/2,['#ff7d47','#ffb08d','#8ff0ff','#fff'])},ad.length>1?700:200)};g()};
+const uc_=(n,x,y,c)=>{if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;for(let i=0;i<n;i++){const e=document.createElement('i');e.style.cssText=`position:fixed;z-index:9;width:9px;height:9px;border-radius:2px;pointer-events:none;left:${x}px;top:${y}px;background:${c[i%c.length]}`;document.body.append(e);const a=Math.random()*6.3,r=60+Math.random()*190;e.animate([{transform:'none',opacity:1},{transform:`translate(${Math.cos(a)*r}px,${Math.sin(a)*r}px) rotate(400deg)`,opacity:0}],{duration:900+Math.random()*700,easing:'ease-out'}).onfinish=()=>e.remove()}};
+const patla=p=>{const m=s.getScreenCTM();if(m)uc_(26,m.a*p[1]+m.e,m.d*p[2]+m.f,['#ff3b30','#ffc94d','#2b2b2b'])};
+// Dokunma: uçtan uca sürükle ya da iki kez dokun
+let ilk=null;const nk=e=>{const m=s.getScreenCTM();return[(e.clientX-m.e)/m.a,(e.clientY-m.f)/m.d]},yak=([x,y])=>{let k=null,b=24;const U=yer();for(const u in U){const d=Math.hypot(U[u][0]-x,U[u][1]-y);if(d<b){b=d;k=u}}return k};
+s.onpointerdown=e=>{const u=yak(nk(e));if(u){e.preventDefault();ilk=u;try{s.setPointerCapture(e.pointerId)}catch(x){}}};
+s.onpointermove=e=>{if(ilk){const a=yer()[ilk],p=nk(e);if(Math.hypot(a[0]-p[0],a[1]-p[1])>12)$('#gec').setAttribute('d',egri(a,p))}};
+s.onpointercancel=()=>{ilk=null;ciz()};
+const dok=u=>{if(sec&&sec!==u)bag(sec,u);else{if(gos)kapat();sec=sec===u?null:u;ciz()}};
+s.onpointerup=e=>{const p=nk(e);if(ilk){const a=ilk,u=yak(p);ilk=null;if(u&&u!==a){sec=null;bag(a,u)}else if(u===a)dok(a);else ciz();return}
+ const h=document.elementFromPoint(e.clientX,e.clientY),t=h?.dataset?.t,a=h?.closest?.('.an')?.dataset.a;if(a){kapat();du[a]=du[a]?0:1;ciz()}else if(t!==undefined){kapat();tel.splice(+t,1);sec=null;kay();ciz()}};
+s.onkeydown=e=>{if(e.key!=='Enter'&&e.key!==' ')return;const u=e.target.dataset?.u,a=e.target.dataset?.a;if(!u&&!a)return;e.preventDefault();if(a){kapat();du[a]=du[a]?0:1;ciz()}else dok(u);s.querySelector(`[data-${u?'u':'a'}="${u||a}"]`)?.focus()};
+$('#cal').onclick=guc;$('#sif').onclick=()=>{put('dev-tel-'+bo,[]);ac(bo)};$('#ipu').onclick=()=>{const l=B[bo].i;de(l[Math.min(ip++,l.length-1)])};
+$('#lv').onclick=e=>{const i=e.target.dataset.i;if(i!==undefined){ac(+i);$('#b-'+i).focus()}};
+$('#bel').onclick=()=>belge('Volt onaylı devre ustası','beş devreyi LED patlatarak da olsa çalıştırdı');
+window.dene=(i,t)=>{const r=sina(B[i].p,t,B[i]);return(r.m||'TAMAM')+' | '+r.ad.map(a=>Object.values(a.L).map(v=>v.toFixed(1)).join('/')).join(' ; ')};window.B_=B;
+ac(bo);
+}
+</script></body></html>

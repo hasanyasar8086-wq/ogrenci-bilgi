@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Öğrenci bilgi sayfası</title>
-<meta name="claude:search" content="Elektronik ve Otomasyon Bölümü öğrencileri için telefonda açılan bilgi sayfası. Öğrenci sınıfını seçer; haftalık ders programını, final sınavlarını, sıradaki sınavı, bölümün projelerini, teknik gezilerini ve etkinliklerini, sınıf danışmanını, hocaların görüşme saatlerini ve telefonlarını, staj adımlarını ve sık kullanılan bağlantıları görür. Konuşan küçük robot Volt, final pili ve günün teknik sorusu sayfaya biraz eğlence katar. Lacivert başlıklı, bakır vurgulu ders ve sınav takvimi.">
+<meta name="claude:search" content="Elektronik ve Otomasyon Bölümü öğrencileri için telefonda açılan bilgi sayfası. Öğrenci sınıfını seçer; haftalık ders programını, final sınavlarını, sıradaki sınavı, bölümün projelerini, teknik gezilerini ve etkinliklerini, sınıf danışmanını, hocaların görüşme saatlerini ve telefonlarını, staj adımlarını ve sık kullanılan bağlantıları görür. Konuşan küçük Robot Yaşar, final pili ve günün teknik sorusu sayfaya biraz eğlence katar. Lacivert başlıklı, bakır vurgulu ders ve sınav takvimi.">
 <link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#fff,#0c1826);--ink:light-dark(#14253a,#e9eff6);--mut:light-dark(#51617a,#a5b4c8);--soft:light-dark(#edf2f8,#15273c);--line:light-dark(#cdd8e5,#2b415c);--head:light-dark(#12305a,#0f2849);--acc:light-dark(#b8431a,#ff9468)}
@@ -67,7 +67,7 @@ nav a{flex:none;padding:14px 12px;font-weight:600;text-decoration:none}nav a:hov
 <p class="nn" id="sec">Sınavlarınızı ve derslerinizi görmek için sınıfınızı seçin.</p>
 <div id="cls" role="group" aria-label="Sınıfınızı seçin"></div>
 <div id="next" aria-live="polite"></div>
-<p class="m" id="sk"></p><div id="vr"><button id="volt" aria-label="Volt'a dokun, yeni bir söz söylesin"><svg viewBox="0 0 120 130" aria-hidden="true">
+<p class="m" id="sk"></p><div id="vr"><button id="volt" aria-label="Robot Yaşar'a dokun, yeni bir söz söylesin"><svg viewBox="0 0 120 130" aria-hidden="true">
 <g class="arm"><path d="M100 88q14-6 12-26" fill="none" stroke="#8fa9c9" stroke-width="8" stroke-linecap="round"/><circle cx="112" cy="58" r="8" fill="#ffb08d"/></g>
 <path d="M20 88q-12 8-10 22" fill="none" stroke="#8fa9c9" stroke-width="8" stroke-linecap="round"/><circle cx="10" cy="112" r="8" fill="#ffb08d"/>
 <path d="M60 26V12" stroke="#8fa9c9" stroke-width="5"/><circle class="led" cx="60" cy="9" r="7" fill="#ffb08d"/>
@@ -235,13 +235,13 @@ const done=get('eob-staj')||{};
 $('#sl').innerHTML=Q.map((q,i)=>`<label class="st"><input type="checkbox" id="s-${i}" ${done[i]?'checked':''}><span>${q}</span></label>`).join('');
 const pr=()=>{const n=$$('#sl :checked').length;$('#sp').textContent=n?`${Q.length} adımdan ${n} tanesi tamam.`:'Tamamladığınız adımı işaretleyin.';$('#bar i').style.width=n/Q.length*100+'%'};
 $('#sl').onchange=e=>{done[e.target.id.slice(2)]=e.target.checked;put('eob-staj',done);pr();if($$('#sl :checked').length===Q.length)party()};
-// Volt: robotun sözleri
+// Robot Yaşar: robotun sözleri (önceki adı Volt)
 const calm=()=>matchMedia('(prefers-reduced-motion:reduce)').matches;
 const L=["Kısa devre yapmadan önce mola ver. Ben bile şarja giriyorum.","PLC bile işini sırayla yapıyor. Konuları sen de sırayla bitir.","\"Bu sınavda çıkar mı?\" diye sorma. Çıkar.","Kaydetmeden SolidWorks kapatan bir arkadaşım vardı. Hâlâ aynı parçayı çiziyor.","Cevabın birimi tutmuyorsa cevap da tutmuyordur. Birime bak.","Tornada acele eden parçayı bozar. Ders çalışmak da öyle.","Direncin yüksek olsun, ama öğrenmeye karşı değil.","Hata vermek kötü değil. Ben günde kırk kere veriyorum, sonra düzeltiyorum.","Son gece çalışması yedek pil gibidir. Ana kaynak olarak kullanma.","Uyku da çalışma programının parçası. Ben bile gece bekleme moduna geçiyorum."];
 let li=Math.floor(Math.random()*L.length);
 const hi=()=>{const v=$('#volt');v.classList.remove('hi');void v.offsetWidth;v.classList.add('hi')};
-const say=()=>{if(!cur){$('#say').textContent='Merhaba, ben Volt! Önce sınıfını seç, sınavlarını hemen göstereyim.';return}const c=C[cur],n=c.e.find(e=>Date.parse(`${e[0]}T${e[1]}+03:00`)>Date.now()),g=n?Math.round((U(n[0])-U(iso()))/864e5):-1;
- $('#say').textContent=!c.e.length?'Sınav programı değişmiş. En doğrusu resmî PDF, oraya bak.':g<0?'Finaller bitti! Vidalarımı gevşetip dinleniyorum, sen de dinlen.':g===0?`Bugün ${n[3]} günü. Kimlik ve kalem tamam mı? Başarılar!`:g===1?`Yarın ${n[3]} var. Tekrarını yap, sonra erken uyu.`:`Selam, ben Volt! ${n[3]} için ${g} günün var. Bugün bir konu bitirsen yeter.`;hi()};
+const say=()=>{if(!cur){$('#say').textContent='Merhaba, ben Robot Yaşar! Önce sınıfını seç, sınavlarını hemen göstereyim.';return}const c=C[cur],n=c.e.find(e=>Date.parse(`${e[0]}T${e[1]}+03:00`)>Date.now()),g=n?Math.round((U(n[0])-U(iso()))/864e5):-1;
+ $('#say').textContent=!c.e.length?'Sınav programı değişmiş. En doğrusu resmî PDF, oraya bak.':g<0?'Finaller bitti! Vidalarımı gevşetip dinleniyorum, sen de dinlen.':g===0?`Bugün ${n[3]} günü. Kimlik ve kalem tamam mı? Başarılar!`:g===1?`Yarın ${n[3]} var. Tekrarını yap, sonra erken uyu.`:`Selam, ben Robot Yaşar! ${n[3]} için ${g} günün var. Bugün bir konu bitirsen yeter.`;hi()};
 $('#volt').onclick=()=>{li=(li+1)%L.length;$('#say').textContent=L[li];hi()};
 const party=()=>{if(calm())return;for(let i=0;i<36;i++){const e=document.createElement('i');e.className='cf';e.style.cssText=`left:${50+(Math.random()-.5)*20}vw;top:60vh;background:${['#b8431a','#ffb08d','#4fb3e8','#12305a'][i%4]}`;document.body.append(e);
  e.animate([{transform:'none',opacity:1},{transform:`translate(${(Math.random()-.5)*70}vw,${-20-Math.random()*40}vh) rotate(${Math.random()*720}deg)`,opacity:1,offset:.5},{transform:`translate(${(Math.random()-.5)*90}vw,45vh) rotate(${Math.random()*1200}deg)`,opacity:0}],{duration:1500+Math.random()*900,easing:'ease-out'}).onfinish=()=>e.remove()}};

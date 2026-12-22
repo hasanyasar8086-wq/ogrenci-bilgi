@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Volt'la devre kur</title>
+<title>Robot Yaşar'la devre kur</title>
 <meta name="description" content="Pil, direnç, LED ve anahtarları bağlayarak oynanan devre kurma oyunu. Aksaray Üniversitesi Ortaköy MYO, Elektronik ve Otomasyon Bölümü.">
 <link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
@@ -27,7 +27,7 @@ details{margin-top:14px;border-top:1px solid #2b5088;padding-top:8px}summary{cur
 .tel{fill:none;stroke-width:5;stroke-linecap:round;cursor:pointer}.th{fill:none;stroke:transparent;stroke-width:20;cursor:pointer}
 </style></head><body><div class="w">
 <a href="./">Öğrenci bilgi sayfasına dön</a>
-<h1>Volt'la devre kur</h1>
+<h1>Robot Yaşar'la devre kur</h1>
 <div id="lv" role="group" aria-label="Bölüm seçin"></div>
 <main><div><svg id="s" viewBox="0 0 360 330" role="group" aria-label="Devre tahtası"></svg>
 <p class="m">Bağlamak için bir uca, sonra öbür uca dokun ya da sürükle. Silmek için kabloya dokun.</p></div>
@@ -45,7 +45,7 @@ details{margin-top:14px;border-top:1px solid #2b5088;padding-top:8px}summary{cur
 <p class="m" id="olc"></p></div></main>
 <details><summary>Parçalar ne işe yarar?</summary><dl><dt>Pil</dt><dd>Devreyi besler. Burada 9 V.</dd><dt>Direnç</dt><dd>Akımı sınırlar. Renk şeritleri değerini gösterir.</dd><dt>LED</dt><dd>Tek yönde yanar. Uzun bacak artıdır (+). Üzerinde yaklaşık 2 V kalır, bu oyunda 5 ile 25 mA arasında güzel yanar, 40 mA'i geçince patlar.</dd><dt>Anahtar</dt><dd>Devreyi açıp kapatır. Üstüne dokununca konum değiştirir.</dd></dl>
 <p>Direnç hesabı: <b>R = (pil gerilimi - LED gerilimi) / akım</b>. Örnek: (9 - 2) / 0,015 = 467 Ω, en yakını 470 Ω.</p></details>
-<p><a href="cnc.html">Volt'un öbür oyunu: parça işlet</a></p>
+<p><a href="cnc.html">Robot Yaşar'ın öbür oyunu: parça işlet</a></p>
 <p class="uy"><b>Bu bir oyun.</b> Gerçek devreyi pille ve düşük gerilimle kurun. Şebeke gerilimine (230 V) bağlı hiçbir şeyi hocanız olmadan açmayın, ellemeyin.</p>
 </div>
 <script src="belge.js"></script>
@@ -97,7 +97,7 @@ const ciz=()=>{const p=B[bo].p,U=yer();let h='';for(let x=15;x<360;x+=15)for(let
 const de=(t,c='')=>{$('#say').textContent=t;$('#say').className=c;const v=$('#volt');v.className='';void v.offsetWidth;v.className=c==='k'?'kir':c==='i'?'sev':'';$('#agiz').setAttribute('d',c==='k'?'M52 61q8-7 16 0':'M52 57q8 6 16 0')};
 const kapat=()=>{no++;gos=null;$('#olc').textContent='';$('#cal').disabled=false},kay=()=>put('dev-tel-'+bo,tel);
 const lv=()=>{$('#bel').hidden=!B.every((_,i)=>bit[i]);$('#lv').innerHTML=B.map((b,i)=>`<button id="b-${i}" data-i="${i}" class="${bit[i]?'ok':''}" aria-pressed="${i===bo}" aria-label="Bölüm ${i+1}: ${b.ad}${bit[i]?', tamamlandı':''}">${i+1}</button>`).join('')};
-const ac=i=>{bo=i;ip=0;sec=null;du={};kapat();put('dev-bolum',i);const U=yer();tel=(get('dev-tel-'+i)||[]).filter(t=>U[t[0]]&&U[t[1]]);$('#ad').textContent=`${i+1}. ${B[i].ad}`;$('#gor').textContent=B[i].gor;lv();ciz();de(i||bit[0]?'Kabloları bağla, sonra Gücü ver.':'Merhaba, yine ben Volt! Kabloları sen bağla, gücü ben vereyim. Kaşlarımı yakma yeter.')};
+const ac=i=>{bo=i;ip=0;sec=null;du={};kapat();put('dev-bolum',i);const U=yer();tel=(get('dev-tel-'+i)||[]).filter(t=>U[t[0]]&&U[t[1]]);$('#ad').textContent=`${i+1}. ${B[i].ad}`;$('#gor').textContent=B[i].gor;lv();ciz();de(i||bit[0]?'Kabloları bağla, sonra Gücü ver.':'Merhaba, yine ben Robot Yaşar! Kabloları sen bağla, gücü ben vereyim. Kaşlarımı yakma yeter.')};
 const bag=(a,b)=>{kapat();const i=tel.findIndex(t=>t.includes(a)&&t.includes(b));if(i<0)tel.push([a,b]);sec=null;kay();ciz()};
 const sina=(p,t,b)=>{const ad=[];const m=b.t((d,e)=>{const q=yorum(p,t,d);ad.push({...q,d,yok:d.yok,e});return q});return{m,ad}};
 const guc=()=>{kapat();const b=B[bo];if(!tel.length){de('Henüz kablo yok. Bir uca dokun, sonra öbürüne.');return}const n=no,{m,ad}=sina(b.p,tel,b);sec=null;$('#cal').disabled=true;const r=s.getBoundingClientRect();if(r.top<0||r.bottom>innerHeight)s.scrollIntoView({block:'start',behavior:'smooth'});let i=0;
@@ -117,7 +117,7 @@ s.onpointerup=e=>{const p=nk(e);if(ilk){const a=ilk,u=yak(p);ilk=null;if(u&&u!==
 s.onkeydown=e=>{if(e.key!=='Enter'&&e.key!==' ')return;const u=e.target.dataset?.u,a=e.target.dataset?.a;if(!u&&!a)return;e.preventDefault();if(a){kapat();du[a]=du[a]?0:1;ciz()}else dok(u);s.querySelector(`[data-${u?'u':'a'}="${u||a}"]`)?.focus()};
 $('#cal').onclick=guc;$('#sif').onclick=()=>{put('dev-tel-'+bo,[]);ac(bo)};$('#ipu').onclick=()=>{const l=B[bo].i;de(l[Math.min(ip++,l.length-1)])};
 $('#lv').onclick=e=>{const i=e.target.dataset.i;if(i!==undefined){ac(+i);$('#b-'+i).focus()}};
-$('#bel').onclick=()=>belge('Volt onaylı devre ustası','beş devreyi LED patlatarak da olsa çalıştırdı');
+$('#bel').onclick=()=>belge('Robot Yaşar onaylı devre ustası','beş devreyi LED patlatarak da olsa çalıştırdı');
 window.dene=(i,t)=>{const r=sina(B[i].p,t,B[i]);return(r.m||'TAMAM')+' | '+r.ad.map(a=>Object.values(a.L).map(v=>v.toFixed(1)).join('/')).join(' ; ')};window.B_=B;
 ac(bo);
 }

@@ -7,7 +7,7 @@
 :root{color-scheme:light dark;--bg:light-dark(#fff,#0c1826);--ink:light-dark(#14253a,#e9eff6);--mut:light-dark(#51617a,#a5b4c8);--soft:light-dark(#edf2f8,#15273c);--line:light-dark(#cdd8e5,#2b415c);--head:light-dark(#12305a,#0f2849);--acc:light-dark(#b8431a,#ff9468)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
-html{scroll-behavior:smooth;scroll-padding-top:68px}
+html{scroll-behavior:smooth;scroll-padding-top:68px}@media(max-width:700px){html{scroll-padding-top:104px}}
 body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 Barlow,Arial,sans-serif;overflow-x:clip}
 .w{max-width:1120px;margin:auto;padding-inline:max(16px,4vw)}
 h1{font-size:clamp(32px,6vw,46px);line-height:1.05;margin:4px 0 20px;font-weight:700}
@@ -18,6 +18,8 @@ button,.b{font:600 16px/1.2 Barlow,Arial,sans-serif;min-height:46px;border-radiu
 :focus-visible{outline:3px solid var(--acc);outline-offset:2px}
 .b{display:flex;align-items:center;padding:11px 14px;border:1px solid var(--line);text-decoration:none;background:var(--bg)}.b:hover{background:var(--soft)}
 .g{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:10px;margin-top:12px}
+body.no .q,body:not(.no) .nn{display:none!important}.nn{background:var(--soft);border-radius:10px;padding:16px;font-weight:600}
+summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:46px}summary::-webkit-details-marker{display:none}summary h2{margin:0}summary::after{content:"Aç";flex:none;color:var(--acc);font-weight:600;border:1px solid var(--line);border-radius:23px;padding:8px 18px}details[open]>summary::after{content:"Kapat"}details[open]>summary{margin-bottom:16px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 </style></head><body>
 <style>
@@ -32,8 +34,9 @@ header .m{color:#c5d4e8}
 #next strong{font-size:clamp(23px,4.6vw,34px);line-height:1.1}
 #fikir{display:inline-flex;align-items:center;gap:8px;background:#ffb08d;color:#12305a;border:0;padding:8px 18px 8px 14px;border-radius:23px;font-size:17px;margin-bottom:18px}
 #fikir svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}#fk[hidden]{display:none}
+#sec{background:none;padding:0;margin:0 0 10px;font-size:19px}#sk{margin:16px 0 0}
 #vr{display:flex;gap:16px;align-items:center;margin-top:20px}
-#volt{flex:none;width:96px;padding:0;background:none;border:0}#volt svg{display:block;width:100%}
+#volt{flex:none;width:96px;padding:0;background:none;border:0}#volt svg{display:block;width:100%;overflow:visible}
 #say{position:relative;margin:0;background:#fff;color:#14253a;padding:12px 16px;border-radius:12px;font-weight:500;max-width:46ch}
 #say::before{content:"";position:absolute;left:-8px;top:calc(50% - 8px);border:8px solid transparent;border-left:0;border-right-color:#fff}
 .arm{transform-origin:100px 88px}.eye{transform-origin:60px 48px;animation:bl 5s infinite}.led{animation:ld 2s infinite}
@@ -43,6 +46,7 @@ header .m{color:#c5d4e8}
 @media(max-width:600px){#cls{grid-template-columns:1fr 1fr}#volt{width:82px}}
 nav{position:sticky;top:0;z-index:2;background:var(--bg);border-bottom:1px solid var(--line)}
 nav div{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none}
+@media(max-width:700px){nav div{display:grid!important;grid-template-columns:repeat(4,1fr);gap:0!important;padding-block:4px}nav a{padding:11px 2px!important;text-align:center;font-size:15px}#ncev{grid-column:1/-1}}
 nav a{flex:none;padding:14px 12px;font-weight:600;text-decoration:none}nav a:hover{color:var(--acc)}
 </style>
 <header><div class="w">
@@ -55,9 +59,10 @@ nav a{flex:none;padding:14px 12px;font-weight:600;text-decoration:none}nav a:hov
 <div class="f3"><a id="f-ma" href="#fikir">E-posta uygulamasıyla gönder</a><a id="f-gm" href="#fikir" target="_blank" rel="noopener">Gmail ile gönder</a><button type="button" id="f-ko">Metni kopyala</button></div>
 <p id="f-no" aria-live="polite">Düğmeler e-postanızı hazır metinle açar, göndermeyi orada siz tamamlarsınız.</p>
 <p>Açılmazsa metni kopyalayıp şu adrese gönderin: <span id="f-ad2">hasan.yasar@aksaray.edu.tr</span></p></form>
+<p class="nn" id="sec">Sınavlarınızı ve derslerinizi görmek için sınıfınızı seçin.</p>
 <div id="cls" role="group" aria-label="Sınıfınızı seçin"></div>
 <div id="next" aria-live="polite"></div>
-<div id="vr"><button id="volt" aria-label="Volt'a dokun, yeni bir söz söylesin"><svg viewBox="0 0 120 130" aria-hidden="true">
+<p class="m" id="sk"></p><div id="vr"><button id="volt" aria-label="Volt'a dokun, yeni bir söz söylesin"><svg viewBox="0 0 120 130" aria-hidden="true">
 <g class="arm"><path d="M100 88q14-6 12-26" fill="none" stroke="#8fa9c9" stroke-width="8" stroke-linecap="round"/><circle cx="112" cy="58" r="8" fill="#ffb08d"/></g>
 <path d="M20 88q-12 8-10 22" fill="none" stroke="#8fa9c9" stroke-width="8" stroke-linecap="round"/><circle cx="10" cy="112" r="8" fill="#ffb08d"/>
 <path d="M60 26V12" stroke="#8fa9c9" stroke-width="5"/><circle class="led" cx="60" cy="9" r="7" fill="#ffb08d"/>
@@ -67,7 +72,7 @@ nav a{flex:none;padding:14px 12px;font-weight:600;text-decoration:none}nav a:hov
 <g class="eye" fill="#8ff0ff"><circle cx="44" cy="48" r="6"/><circle cx="76" cy="48" r="6"/></g><path d="M52 57q8 6 16 0" fill="none" stroke="#8ff0ff" stroke-width="3" stroke-linecap="round"/></svg></button>
 <p id="say" aria-live="polite"></p></div>
 </div></header>
-<nav aria-label="Bölümler"><div class="w"><a href="#cevap" id="ncev" hidden>Cevap anahtarı</a><a href="#sinav">Sınavlar</a><a href="#ders">Dersler</a><a href="#hoca">Hocalar</a><a href="#duyuru">Duyurular</a><a href="#proje">Projeler</a><a href="#staj">Staj</a><a href="#soru">Günün sorusu</a><a href="#link">Bağlantılar</a></div></nav>
+<nav aria-label="Bölümler"><div class="w"><a href="#cevap" id="ncev" hidden>Cevap anahtarı</a><a href="#sinav">Sınavlar</a><a href="#ders">Dersler</a><a href="#hoca">Hocalar</a><a href="#duyuru">Duyurular</a><a href="#proje">Projeler</a><a href="#staj">Staj</a><a href="#soru">Soru</a><a href="#link">Bağlantılar</a></div></nav>
 <main class="w">
 <style>
 main>section:first-of-type{border:0}#cevap[hidden]~#sinav{border:0}
@@ -79,16 +84,16 @@ main>section:first-of-type{border:0}#cevap[hidden]~#sinav{border:0}
 .ex time{font-weight:600;line-height:1.25}.ex time small{display:block;font-weight:400}
 .ex .h{font-weight:700;font-size:21px;line-height:1.2}
 .ex .r{font-weight:600;color:var(--acc)}
-.ex.past{opacity:.6}.ex.nx{background:var(--soft);margin-inline:-12px;padding-inline:12px;border-radius:8px}
+#eks{border:2px solid var(--acc);border-radius:10px;padding:12px 16px}#ics{background:var(--head);color:#fff;justify-content:center}.ex.past{opacity:.6}.ex.nx{background:var(--soft);margin-inline:-12px;padding-inline:12px;border-radius:8px}
 table{width:100%;border-collapse:collapse;font-size:16px}th,td{text-align:left;padding:10px 8px 10px 0;border-bottom:1px solid var(--line);vertical-align:top}
 @media(max-width:600px){table{font-size:15px}.ex{grid-template-columns:74px 56px 1fr;gap:2px 10px}}
 </style>
 <style>#cevap[hidden],#ncev[hidden]{display:none}#cvl{display:grid;gap:10px}#cvl a{display:grid;grid-template-columns:1fr auto;gap:2px 14px;align-items:center;padding:12px 16px;border-radius:10px;background:var(--soft);text-decoration:none}#cvl small{grid-row:2}#cvl span{grid-row:1/3;grid-column:2;color:var(--acc);font-weight:700}</style>
 <section id="cevap" hidden><h2>Cevap anahtarları: <span class="cn"></span></h2><div id="cvl"></div><p class="m">Sorunuz varsa dersin hocasına başvurun.</p></section>
-<section id="sinav"><h2>Güz finalleri: <span class="cn"></span></h2>
-<div id="pil"></div><div id="exl"></div>
+<section id="sinav"><h2>Güz finalleri<span class="q">: <span class="cn"></span></span></h2><p class="nn">Sınavlarınız, yukarıdan sınıfınızı seçince burada görünür.</p>
+<div id="pil" class="q"></div><div id="exl" class="q"></div><p id="eks" class="q" hidden></p><div class="g q" id="tk"><button type="button" class="b" id="ics">Sınavlarımı takvime ekle</button></div><p class="m q" id="tn" aria-live="polite"></p>
 <p class="m">TRS: Teknik Resim Salonu, LAB: Bilgisayar Laboratuvarı. Sınava öğrenci kimlik kartınızla, saatinden önce gelin. Program değişirse resmî PDF ve bölüm duyurusu geçerlidir.</p>
-<div class="g"><a class="b" id="expdf" target="_blank" rel="noopener">Resmî final programı (PDF)</a></div>
+<div class="g q"><a class="b" id="expdf" target="_blank" rel="noopener">Resmî final programı (PDF)</a></div>
 <h3>2026-2027 sınav dönemleri</h3>
 <table><thead><tr><th>Sınav</th><th>Güz</th><th>Bahar</th></tr></thead><tbody>
 <tr><td>Vize</td><td>31 Ekim - 8 Kasım</td><td>20 - 28 Mart</td></tr>
@@ -104,12 +109,12 @@ table{width:100%;border-collapse:collapse;font-size:16px}th,td{text-align:left;p
 @media(min-width:861px){#dn{display:none}}
 @media(max-width:860px){#dl{display:block}#dl>div:not(.on),#dl h3{display:none}}
 </style>
-<section id="ders"><h2>Haftalık ders programı: <span class="cn"></span></h2>
-<p class="m" id="dnote"></p>
-<div id="dn" role="group" aria-label="Gün seçin"></div><div id="dl"></div>
-<div class="g"><a class="b" id="dpdf" target="_blank" rel="noopener">Resmî ders programı (PDF)</a></div></section>
-<style>.h1{padding:14px 0;border-bottom:1px solid var(--line);display:grid;grid-template-columns:1fr auto;gap:4px 16px;align-items:center}#dan{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:12px}#dan div{background:var(--head);color:#c5d4e8;padding:14px;border-radius:8px}#dan b{display:block;color:#fff;font-size:21px;line-height:1.2}@media(max-width:600px){.h1{grid-template-columns:1fr!important}.h1 .b{justify-self:start;margin-top:6px}}.h1 .b{white-space:nowrap}.h1 a:not(.b){overflow-wrap:anywhere}</style>
-<section id="hoca"><h2>Hocalara ulaşın</h2><div id="dan"></div><div id="hl"></div>
+<section id="ders"><h2>Haftalık ders programı<span class="q">: <span class="cn"></span></span></h2><p class="nn">Dersleriniz, yukarıdan sınıfınızı seçince burada görünür.</p>
+<p class="m q" id="dnote"></p>
+<div id="dn" class="q" role="group" aria-label="Gün seçin"></div><div id="dl" class="q"></div>
+<div class="g q"><a class="b" id="dpdf" target="_blank" rel="noopener">Resmî ders programı (PDF)</a></div></section>
+<style>.h1{padding:14px 0;border-bottom:1px solid var(--line);display:grid;grid-template-columns:1fr auto;gap:4px 16px;align-items:center}#dan{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:12px}#dan div{background:var(--head);color:#c5d4e8;padding:14px;border-radius:8px}#dan b{display:block;color:#fff;font-size:21px;line-height:1.2}@media(max-width:600px){.h1{grid-template-columns:1fr!important}.h1 .ia{justify-content:flex-start;margin-top:6px}}.h1 .b{white-space:nowrap}.ia{display:flex;flex-wrap:wrap;gap:8px;justify-content:flex-end}</style>
+<section id="hoca"><h2>Hocalara ulaşın</h2><div id="dan" class="q"></div><div id="hl"></div>
 <p class="m">Ders kaydı, ders seçimi, staj, işyeri eğitimi ve mezuniyet işlemleri için sınıf danışmanınıza başvurun.</p></section>
 <section id="duyuru"><h2>Duyurular</h2><div class="g" id="du"></div></section>
 <style>
@@ -125,20 +130,20 @@ table{width:100%;border-collapse:collapse;font-size:16px}th,td{text-align:left;p
 #fk ::placeholder{color:#66758a}.f2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:0 14px}.f3{display:flex;flex-wrap:wrap;gap:10px;margin:16px 0 10px}
 .f3 a,.f3 button{display:flex;align-items:center;min-height:46px;padding:10px 16px;border-radius:8px;font-weight:600;font-size:16px;text-decoration:none;background:transparent;color:#fff;border:1.5px solid #7f9cc2}#f-ma{background:#fff;color:#12305a}#f-ad2{overflow-wrap:anywhere;user-select:all;font-weight:600}
 </style>
-<section id="proje"><h2>Projeler ve etkinlikler</h2><div id="pf" role="group" aria-label="Tür seçin"></div><div id="pl"></div><button id="pm">Hepsini göster</button>
-<div id="fc"><b>Proje fikriniz mi var?</b><p>TÜBİTAK 2209-A gibi öğrenci desteklerine birlikte bakabiliriz.</p><button type="button" id="f-alt">Fikrimi yaz</button></div></section>
+<section id="proje"><details><summary><h2>Projeler ve etkinlikler</h2></summary><div id="pf" role="group" aria-label="Tür seçin"></div><div id="pl"></div><button id="pm">Hepsini göster</button>
+<div id="fc"><b>Proje fikriniz mi var?</b><p>TÜBİTAK 2209-A gibi öğrenci desteklerine birlikte bakabiliriz.</p><button type="button" id="f-alt">Fikrimi yaz</button></div></details></section>
 <style>
 .st{display:flex;gap:12px;padding:12px 0;border-bottom:1px solid var(--line);cursor:pointer;max-width:760px}
 .st input{flex:none;width:24px;height:24px;margin:1px 0 0;accent-color:var(--acc)}.st:has(:checked) span{color:var(--mut);text-decoration:line-through}
 #bar{height:10px;border-radius:5px;background:var(--soft);max-width:760px;overflow:hidden}#bar i{display:block;height:100%;background:var(--acc);transition:width .2s}
 </style>
-<section id="staj"><h2>Staj adımları</h2><p id="sp"></p><div id="bar"><i></i></div><div id="sl"></div>
+<section id="staj"><details><summary><h2>Staj ve mesleki eğitim</h2></summary><h3>Staj adımları</h3><p id="sp"></p><div id="bar"><i></i></div><div id="sl"></div>
 <p><b>SGK girişiniz yapılmadan staja başlamayın.</b> Notunuzun sisteme girilmesi için staj dersine kayıtlı olmanız gerekir.</p>
 <p class="m">İşaretleriniz yalnızca bu telefonda saklanır, bölüme iletilmez.</p>
 <div class="g"><a class="b" target="_blank" rel="noopener" href="https://eob.aksaray.edu.tr/staj-islemleri-hakkinda-duyuru">Staj duyurusu ve ayrıntılar</a></div>
 <h3>İşletmede mesleki eğitim (ortak eğitim)</h3>
 <p>Başvuru ve işlemler ortak eğitim sistemi üzerinden yapılır. Anlaşmalı işletme sayısı sınırlı olduğu için kendi işletmenizi bulmanız önerilir. Bölüm başkanlığından destek alabilirsiniz.</p>
-<div class="g"><a class="b" target="_blank" rel="noopener" href="https://ortakegitim.aksaray.edu.tr">Ortak eğitim sistemi</a><a class="b" target="_blank" rel="noopener" href="https://eob.aksaray.edu.tr/ortak-egitim-isletmede-mesleki-egitim-basvurulari-hakkinda-duyuru">Şartlar, süreç ve yönerge</a></div></section>
+<div class="g"><a class="b" target="_blank" rel="noopener" href="https://ortakegitim.aksaray.edu.tr">Ortak eğitim sistemi</a><a class="b" target="_blank" rel="noopener" href="https://eob.aksaray.edu.tr/ortak-egitim-isletmede-mesleki-egitim-basvurulari-hakkinda-duyuru">Şartlar, süreç ve yönerge</a></div></details></section>
 <style>#qo{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:10px;margin:14px 0}
 #qo button{background:var(--soft);color:var(--ink);border:2px solid transparent;padding:10px 14px;text-align:left}
 #qo .ok{border-color:var(--acc);background:var(--head);color:#fff}#qo .no{text-decoration:line-through;opacity:.65}
@@ -148,6 +153,8 @@ table{width:100%;border-collapse:collapse;font-size:16px}th,td{text-align:left;p
 </main>
 <script>
 {
+// Bölüm sitesiyle son karşılaştırma tarihi (her sabah yenilenir)
+const GUN='2026-12-22';
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)],B='https://eob.aksaray.edu.tr/';
 const get=k=>{try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}},put=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
 // Ders saatleri: 1-9. ders
@@ -193,12 +200,14 @@ const A=(u,t)=>`<a class="b" target="_blank" rel="noopener" href="${u}">${t}</a>
 const T='Europe/Istanbul',iso=()=>new Date().toLocaleDateString('en-CA',{timeZone:T}),U=s=>Date.parse(s+'T12:00Z');
 const fd=(s,o)=>new Date(U(s)).toLocaleDateString('tr-TR',{timeZone:'UTC',...o});
 const wd=(new Date(U(iso())).getUTCDay()+6)%7;
-let cur=C[get('eob-sinif')]?get('eob-sinif'):'m1',day=wd>4?0:wd;
-const draw=()=>{const c=C[cur],now=Date.now(),t=iso();
+let cur=C[get('eob-sinif')]?get('eob-sinif'):'',day=wd>4?0:wd;
+const draw=()=>{const c=C[cur]||C.m1,now=Date.now(),t=iso();document.body.classList.toggle('no',!cur);
+ $('#sk').textContent='Bölüm sitesiyle son karşılaştırma: '+fd(GUN,{day:'numeric',month:'long',year:'numeric'});
  $('#cls').innerHTML=Object.entries(C).map(([k,v])=>`<button id="c-${k}" data-k="${k}" aria-pressed="${k===cur}">${v.n}</button>`).join('');
  $$('.cn').forEach(e=>e.textContent=c.n);
+ const ek=[...new Set(c.d.flat().map(x=>x[2]))].filter(x=>!c.e.some(e=>e[3]===x));$('#eks').hidden=!(c.e.length&&ek.length&&ek.length<3&&t<'2027-01-09');$('#eks').textContent=`Resmî sınav programında görünmeyen ders: ${ek.join(', ')}. Sınavını dersin hocasına sorun.`;
  const ni=c.e.findIndex(e=>Date.parse(`${e[0]}T${e[1]}+03:00`)>now),n=c.e[ni];
- if(n){const g=Math.round((U(n[0])-U(t))/864e5);
+ $('#tk').hidden=ni<0;if(!cur)$('#next').innerHTML='';else if(n){const g=Math.round((U(n[0])-U(t))/864e5);
   $('#next').innerHTML=`<b>${g?g+'<i>gün kaldı</i>':n[1]+'<i>bugün</i>'}</b><span class="m">Sıradaki sınavınız</span><strong>${n[3]}</strong><span>${fd(n[0],{day:'numeric',month:'long',weekday:'long'})}, saat ${n[1]}, ${n[5]}</span>`}
  else if(!c.e.length)$('#next').innerHTML='<strong style="grid-column:1/-1">Sınav programı değişti</strong><span style="grid-column:1/-1">Gün, saat ve salon için aşağıdaki resmî PDF\'e bakın.</span>';
  else $('#next').innerHTML='<strong style="grid-column:1/-1">Güz finalleriniz bitti</strong><span style="grid-column:1/-1">Bütünleme sınavları 15 - 20 Ocak 2027</span>';
@@ -208,9 +217,9 @@ const draw=()=>{const c=C[cur],now=Date.now(),t=iso();
  $('#dnote').textContent=t>'2026-12-27'?'2026-2027 güz dönemi. Dersler 27 Aralık 2026\'da bitti, bahar dersleri 1 Şubat 2027\'de başlıyor.':'2026-2027 güz dönemi, dersler 27 Aralık 2026\'da bitiyor.';
  $('#dn').innerHTML=K.map((k,i)=>`<button id="d-${i}" data-i="${i}" aria-label="${D[i]}" aria-pressed="${i===day}">${k}</button>`).join('');
  $('#dl').innerHTML=c.d.map((l,i)=>`<div class="${i===day?'on':''}"><h3>${D[i]}</h3>${l.map(x=>`<div class="c"><small>${S[x[0]]} - ${F[x[1]]}</small><b>${x[2]}</b><span class="r">${x[4]}</span> <small>${x[3]}</small></div>`).join('')||'<p class="m">Bu gün ders yok.</p>'}</div>`).join('');
- $('#dan').innerHTML=`<div>Sınıf danışmanınız<b>${V[cur][0]}</b></div><div>Staj danışmanınız<b>${V[cur][1]}</b></div>`;
+ $('#dan').innerHTML=`<div>Sınıf danışmanınız<b>${(V[cur]||V.m1)[0]}</b></div><div>Staj danışmanınız<b>${(V[cur]||V.m1)[1]}</b></div>`;
  $('#hl').innerHTML=H.map(h=>{const k=[...new Set(c.d.flat().filter(x=>x[3]===h[0]).map(x=>x[2]))],p='0382 288 '+h[2].slice(0,2)+' '+h[2].slice(2);
-  return `<div class="h1"><div><b>Öğr. Gör. ${h[0]}</b>${h[1]?', '+h[1]:''}${h[3]?`<br><a href="mailto:${h[3]}">${h[3]}</a>`:''}${h[4]?`<br>Görüşme saati: <b>${h[4]}</b>`:''}${k.length?`<br><small>${c.n} dersleri: ${k.join(', ')}</small>`:''}</div><a class="b" href="tel:+90382288${h[2]}">${p}</a></div>`}).join('')};
+  return `<div class="h1"><div><b>Öğr. Gör. ${h[0]}</b>${h[1]?', '+h[1]:''}${h[4]?`<br>Görüşme saati: <b>${h[4].replace(/\d\d:\d\d - \d\d:\d\d/,'<span style="white-space:nowrap">$&</span>')}</b>`:''}${cur&&k.length?`<br><small>${c.n} dersleri: ${k.join(', ')}</small>`:''}</div><div class="ia"><a class="b" href="tel:+90382288${h[2]}">${p}</a>${h[3]?`<a class="b" href="mailto:${h[3]}">${h[3]}</a>`:''}</div></div>`}).join('')};
 $('#cls').onclick=e=>{const k=e.target.dataset.k;if(k){cur=k;put('eob-sinif',k);draw();say();cevap();$('#c-'+k).focus()}};
 $('#dn').onclick=e=>{const i=e.target.dataset.i;if(i){day=+i;draw();$('#d-'+i).focus()}};
 $('#du').innerHTML=[['2026-2027-guz-yariyili-final-sinav-programi-yayimlandi','Güz final sınav programı yayımlandı'],['ortak-egitim-isletmede-mesleki-egitim-basvurulari-hakkinda-duyuru','Ortak eğitim başvuruları hakkında'],['staj-islemleri-hakkinda-duyuru','Staj işlemleri hakkında'],['duyurular','Tüm duyurular']].map(x=>A(B+x[0],x[1])).join('');
@@ -226,7 +235,7 @@ const calm=()=>matchMedia('(prefers-reduced-motion:reduce)').matches;
 const L=["Kısa devre yapmadan önce mola ver. Ben bile şarja giriyorum.","PLC bile işini sırayla yapıyor. Konuları sen de sırayla bitir.","\"Bu sınavda çıkar mı?\" diye sorma. Çıkar.","Kaydetmeden SolidWorks kapatan bir arkadaşım vardı. Hâlâ aynı parçayı çiziyor.","Cevabın birimi tutmuyorsa cevap da tutmuyordur. Birime bak.","Tornada acele eden parçayı bozar. Ders çalışmak da öyle.","Direncin yüksek olsun, ama öğrenmeye karşı değil.","Hata vermek kötü değil. Ben günde kırk kere veriyorum, sonra düzeltiyorum.","Son gece çalışması yedek pil gibidir. Ana kaynak olarak kullanma.","Uyku da çalışma programının parçası. Ben bile gece bekleme moduna geçiyorum."];
 let li=Math.floor(Math.random()*L.length);
 const hi=()=>{const v=$('#volt');v.classList.remove('hi');void v.offsetWidth;v.classList.add('hi')};
-const say=()=>{const c=C[cur],n=c.e.find(e=>Date.parse(`${e[0]}T${e[1]}+03:00`)>Date.now()),g=n?Math.round((U(n[0])-U(iso()))/864e5):-1;
+const say=()=>{if(!cur){$('#say').textContent='Merhaba, ben Volt! Önce sınıfını seç, sınavlarını hemen göstereyim.';return}const c=C[cur],n=c.e.find(e=>Date.parse(`${e[0]}T${e[1]}+03:00`)>Date.now()),g=n?Math.round((U(n[0])-U(iso()))/864e5):-1;
  $('#say').textContent=!c.e.length?'Sınav programı değişmiş. En doğrusu resmî PDF, oraya bak.':g<0?'Finaller bitti! Vidalarımı gevşetip dinleniyorum, sen de dinlen.':g===0?`Bugün ${n[3]} günü. Kimlik ve kalem tamam mı? Başarılar!`:g===1?`Yarın ${n[3]} var. Tekrarını yap, sonra erken uyu.`:`Selam, ben Volt! ${n[3]} için ${g} günün var. Bugün bir konu bitirsen yeter.`;hi()};
 $('#volt').onclick=()=>{li=(li+1)%L.length;$('#say').textContent=L[li];hi()};
 const party=()=>{if(calm())return;for(let i=0;i<36;i++){const e=document.createElement('i');e.className='cf';e.style.cssText=`left:${50+(Math.random()-.5)*20}vw;top:60vh;background:${['#b8431a','#ffb08d','#4fb3e8','#12305a'][i%4]}`;document.body.append(e);
@@ -268,7 +277,7 @@ const pshow=()=>{let c=0;$$('#pl article').forEach(a=>{const m=pk==='Tümü'||a.
 $('#pf').onclick=e=>{if(e.target.dataset.k){pk=e.target.dataset.k;pshow()}};$('#pm').onclick=()=>{all=true;pshow()};
 // Fikir formu: metni e-postaya hazırlar, sayfa hiçbir yere kayıt göndermez
 const TO='hasan.yasar@aksaray.edu.tr',FF=['f-ad','f-ba','f-fi'],fv=i=>$('#'+i).value.trim();
-const msg=()=>[`Hocam merhaba,`,'',`Bir fikrim var${fv('f-ba')?': '+fv('f-ba'):'.'}`,'',fv('f-fi'),'',`Ad: ${fv('f-ad')||'-'}`,`Sınıf: ${C[cur].n}`].join('\r\n');
+const msg=()=>[`Hocam merhaba,`,'',`Bir fikrim var${fv('f-ba')?': '+fv('f-ba'):'.'}`,'',fv('f-fi'),'',`Ad: ${fv('f-ad')||'-'}`,`Sınıf: ${C[cur]?.n||'-'}`].join('\r\n');
 const fup=()=>{const q=encodeURIComponent('Öğrenci fikri'+(fv('f-ba')?': '+fv('f-ba'):'')),b=encodeURIComponent(msg()),ok=fv('f-fi').length>9;
  $('#f-ma').href=ok?`mailto:${TO}?subject=${q}&body=${b}`:'#fikir';$('#f-gm').href=ok?`https://mail.google.com/mail/?view=cm&fs=1&to=${TO}&su=${q}&body=${b}`:'#fikir';
  try{sessionStorage.setItem('eob-fikir',JSON.stringify(FF.map(i=>$('#'+i).value)))}catch(e){}};
@@ -285,9 +294,18 @@ if(fv('f-fi'))fac(true);
 const cvm={},CV=t=>'cevap/'+(t<'2027-01-10'?'guz-final':t<'2027-02-01'?'guz-butunleme':t<'2027-04-15'?'bahar-vize':t<'2027-06-08'?'bahar-final':'bahar-butunleme')+'/';
 const kod=k=>k.replace(/İ/g,'I').split(' ');
 const bul=(k,t)=>cvm[CV(t)+k]??=(async()=>{for(const j of['-','','_'])try{const u=CV(t)+kod(k).join(j)+'.pdf';if((await fetch(u,{method:'HEAD',cache:'no-cache'})).ok)return u}catch(e){}return ''})();
-const cevap=async()=>{const k=cur,l=C[k].e.filter(e=>Date.now()>Date.parse(`${e[0]}T${e[1]}+03:00`)+72e5),u=await Promise.all(l.map(e=>bul(e[2],e[0])));if(k!==cur)return;
+const cevap=async()=>{if(!cur)return;const k=cur,l=C[k].e.filter(e=>Date.now()>Date.parse(`${e[0]}T${e[1]}+03:00`)+72e5),u=await Promise.all(l.map(e=>bul(e[2],e[0])));if(k!==cur)return;
  const v=l.map((e,i)=>[e,u[i]]).filter(x=>x[1]);$('#cevap').hidden=$('#ncev').hidden=!v.length;
  $('#cvl').innerHTML=v.map(([e,y])=>`<a href="${y}" target="_blank" rel="noopener"><b>${e[3]}</b><small>${e[2]}, ${e[4]}</small><span>PDF'i aç</span></a>`).join('')};
-fup();pshow();draw();pr();say();ask();cevap();setInterval(()=>{if(!document.activeElement?.closest('#cls,#dn'))draw()},6e4);
+// Takvim dosyası: kalan sınavlar, bir gün önce hatırlatma
+const zt=m=>new Date(m).toISOString().replace(/[-:]|\.\d+/g,'');
+$('#ics').onclick=()=>{const c=C[cur],l=c.e.map(e=>[e,Date.parse(`${e[0]}T${e[1]}+03:00`)]).filter(x=>x[1]>Date.now());
+ const q=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//EOB//Ogrenci bilgi//TR',...l.flatMap(([e,m])=>['BEGIN:VEVENT',`UID:${cur}-${e[0]}-${e[1].replace(':','')}@ogrenci-bilgi`,'DTSTAMP:'+zt(Date.now()),'DTSTART:'+zt(m),'DTEND:'+zt(m+36e5),`SUMMARY:Sınav: ${e[3]}`,`LOCATION:${e[5].replace(/,/g,'\\,')}`,`DESCRIPTION:${e[2]}\\, ${e[4]}. Değişiklik olabilir\\, sınavdan önce bölüm sayfasına bakın.`,'BEGIN:VALARM','ACTION:DISPLAY','DESCRIPTION:Yarın sınavınız var','TRIGGER:-P1D','END:VALARM','END:VEVENT']),'END:VCALENDAR'].join('\r\n')+'\r\n';
+ const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([q],{type:'text/calendar;charset=utf-8'}));a.download='sinavlarim.ics';document.body.append(a);a.click();a.remove();
+ $('#tn').textContent=`${l.length} sınav için takvim dosyası hazır. Açılmazsa indirilenlerden dosyaya dokunun. Program değişirse takviminiz kendiliğinden değişmez.`};
+// Kapalı bölümler menüden gelince açılır
+const ac=()=>{const d=location.hash.length>1&&document.getElementById(location.hash.slice(1))?.querySelector('details');if(d){d.open=true;d.scrollIntoView()}};
+$('nav').onclick=e=>{const h=e.target.getAttribute('href');if(h){const d=$(h+' details');if(d)d.open=true}};addEventListener('hashchange',ac);
+fup();pshow();draw();pr();say();ask();cevap();ac();setInterval(()=>{if(!document.activeElement?.closest('#cls,#dn'))draw()},6e4);
 }
 </script></body></html>

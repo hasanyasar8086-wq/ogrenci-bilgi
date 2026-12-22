@@ -94,7 +94,7 @@ table{width:100%;border-collapse:collapse;font-size:16px}th,td{text-align:left;p
 #qo button{background:var(--soft);color:var(--ink);border:2px solid transparent;padding:10px 14px;text-align:left}
 #qo .ok{border-color:var(--acc);background:var(--head);color:#fff}#qo .no{text-decoration:line-through;opacity:.65}
 #qq{font-size:22px;font-weight:600;line-height:1.25}#qn{background:var(--bg);color:var(--ink);border:1px solid var(--line);padding:8px 16px}</style>
-<section id="soru"><h2>Günün sorusu</h2><p class="m">Nota etkisi yok, keyfine çözün.</p><p id="qq"></p><div id="qo"></div><p id="qf" aria-live="polite"></p><button id="qn">Başka soru</button></section>
+<section id="soru"><h2>Günün sorusu</h2><p class="m"><b id="qk"></b>. Nota etkisi yok, keyfine çözün.</p><p id="qq"></p><div id="qo"></div><p id="qf" aria-live="polite"></p><button id="qn">Başka soru</button></section>
 <style>#cevap[hidden],#ncev[hidden]{display:none}#cvl{display:grid;gap:10px}#cvl a{display:grid;grid-template-columns:1fr auto;gap:2px 14px;align-items:center;padding:12px 16px;border-radius:10px;background:var(--soft);text-decoration:none}#cvl small{grid-row:2}#cvl span{grid-row:1/3;grid-column:2;color:var(--acc);font-weight:700}</style>
 <section id="cevap" hidden><h2>Cevap anahtarları: <span class="cn"></span></h2><div id="cvl"></div><p class="m">Sorunuz varsa dersin hocasına başvurun.</p></section>
 <section id="sinav"><h2>Güz finalleri<span class="q">: <span class="cn"></span></span></h2><p class="nn">Sınavlarınız, yukarıdan sınıfınızı seçince burada görünür.</p>
@@ -242,22 +242,87 @@ const say=()=>{if(!cur){$('#say').textContent='Merhaba, ben Volt! Önce sınıf�
 $('#volt').onclick=()=>{li=(li+1)%L.length;$('#say').textContent=L[li];hi()};
 const party=()=>{if(calm())return;for(let i=0;i<36;i++){const e=document.createElement('i');e.className='cf';e.style.cssText=`left:${50+(Math.random()-.5)*20}vw;top:60vh;background:${['#b8431a','#ffb08d','#4fb3e8','#12305a'][i%4]}`;document.body.append(e);
  e.animate([{transform:'none',opacity:1},{transform:`translate(${(Math.random()-.5)*70}vw,${-20-Math.random()*40}vh) rotate(${Math.random()*720}deg)`,opacity:1,offset:.5},{transform:`translate(${(Math.random()-.5)*90}vw,45vh) rotate(${Math.random()*1200}deg)`,opacity:0}],{duration:1500+Math.random()*900,easing:'ease-out'}).onfinish=()=>e.remove()}};
-// Günün sorusu: [soru, seçenekler, doğru seçenek, açıklama]
-const W=[['12 V kaynağa 4 Ω direnç bağladık. Kaç amper geçer?',['48 A','3 A','0,33 A'],1,'I = V / R = 12 / 4 = 3 A.'],
-['LED\'in uzun bacağı hangisidir?',['Anot (+)','Katot (-)','Fark etmez'],0,'Uzun bacak anottur, artı tarafa bağlanır.'],
-['CNC\'de G00 komutu ne yapar?',['Programı bitirir','Talaş kaldırarak ilerler','Hızlı konumlanır'],2,'G00 hızlı konumlamadır. Talaşlı doğrusal ilerleme G01\'dir.'],
-['İki adet 10 Ω direnci paralel bağladık. Eşdeğer direnç?',['20 Ω','5 Ω','10 Ω'],1,'Eşit iki direnç paralelken değer yarıya iner: 5 Ω.'],
-['Onluk 5 sayısı ikilik sistemde nasıl yazılır?',['101','110','011'],0,'4 + 0 + 1 = 5, yani 101.'],
-['Teknik resimde görünmeyen kenarlar nasıl çizilir?',['Kalın sürekli çizgi','Kesik çizgi','Serbest el çizgisi'],1,'Görünmeyen kenarlar kesik çizgiyle gösterilir.'],
-['Voltmetre devreye nasıl bağlanır?',['Seri','Fark etmez','Paralel'],2,'Voltmetre ölçülecek elemana paralel, ampermetre seri bağlanır.'],
-['100 N kuvvet 10 cm² alana etki ediyor. Basınç kaç bar?',['1 bar','10 bar','1000 bar'],0,'100 / 10 = 10 N/cm², bu da 1 bar eder.'],
-['VE (AND) kapısının çıkışı ne zaman 1 olur?',['Girişlerden biri 1 iken','Bütün girişler 1 iken','Bütün girişler 0 iken'],1,'VE kapısı bütün girişlerin 1 olmasını ister.'],
-['Diyot devrede ne iş yapar?',['Akımı tek yönde geçirir','Gerilimi yükseltir','Enerji depolar'],0,'Diyot akımı tek yönde geçirir, ters yönde engeller.'],
-['Pnömatik sistemler hangi akışkanla çalışır?',['Hidrolik yağ','Su','Basınçlı hava'],2,'Pnömatikte basınçlı hava, hidrolikte genellikle yağ kullanılır.']];
-let qi=Math.floor(U(iso())/864e5)%W.length;
-const ask=()=>{const q=W[qi];$('#qq').textContent=q[0];$('#qf').textContent='';$('#qo').innerHTML=q[1].map((o,i)=>`<button id="q-${i}" data-i="${i}">${o}</button>`).join('')};
-$('#qo').onclick=e=>{const i=e.target.dataset.i,q=W[qi];if(i===undefined||$('#qo .ok'))return;const ok=+i===q[2];if(!ok)e.target.className='no';$('#q-'+q[2]).className='ok';$('#qf').textContent=(ok?'Doğru! ':'Olmadı ama artık biliyorsunuz. ')+q[3];if(ok)party()};
-$('#qn').onclick=()=>{qi=(qi+1)%W.length;ask()};
+// Günün sorusu: [soru, seçenekler, doğru seçenek, açıklama, konu]
+const W=[['12 V kaynağa 4 Ω direnç bağladık. Kaç amper geçer?',['48 A','3 A','0,33 A'],1,'I = V / R = 12 / 4 = 3 A.','Elektronik'],
+['LED\'in uzun bacağı hangisidir?',['Anot (+)','Katot (-)','Fark etmez'],0,'Uzun bacak anottur, artı tarafa bağlanır.','Elektronik'],
+['CNC\'de G00 komutu ne yapar?',['Programı bitirir','Talaş kaldırarak ilerler','Hızlı konumlanır'],2,'G00 hızlı konumlamadır. Talaşlı doğrusal ilerleme G01\'dir.','CNC'],
+['İki adet 10 Ω direnci paralel bağladık. Eşdeğer direnç?',['20 Ω','5 Ω','10 Ω'],1,'Eşit iki direnç paralelken değer yarıya iner: 5 Ω.','Elektronik'],
+['Onluk 5 sayısı ikilik sistemde nasıl yazılır?',['101','110','011'],0,'4 + 0 + 1 = 5, yani 101.','Elektronik'],
+['Teknik resimde görünmeyen kenarlar nasıl çizilir?',['Kalın sürekli çizgi','Kesik çizgi','Serbest el çizgisi'],1,'Görünmeyen kenarlar kesik çizgiyle gösterilir.','Teknik Resim'],
+['Voltmetre devreye nasıl bağlanır?',['Seri','Fark etmez','Paralel'],2,'Voltmetre ölçülecek elemana paralel, ampermetre seri bağlanır.','Elektronik'],
+['100 N kuvvet 10 cm² alana etki ediyor. Basınç kaç bar?',['1 bar','10 bar','1000 bar'],0,'100 / 10 = 10 N/cm², bu da 1 bar eder.','Hidrolik ve Pnömatik'],
+['VE (AND) kapısının çıkışı ne zaman 1 olur?',['Girişlerden biri 1 iken','Bütün girişler 1 iken','Bütün girişler 0 iken'],1,'VE kapısı bütün girişlerin 1 olmasını ister.','Elektronik'],
+['Diyot devrede ne iş yapar?',['Akımı tek yönde geçirir','Gerilimi yükseltir','Enerji depolar'],0,'Diyot akımı tek yönde geçirir, ters yönde engeller.','Elektronik'],
+['Pnömatik sistemler hangi akışkanla çalışır?',['Hidrolik yağ','Su','Basınçlı hava'],2,'Pnömatikte basınçlı hava, hidrolikte genellikle yağ kullanılır.','Hidrolik ve Pnömatik'],
+["1:2 ölçekli çizimde 30 mm görünen kenarın gerçek boyu kaç mm?", ["60 mm", "15 mm", "30 mm"], 0, "1:2 küçültme ölçeğidir. Gerçek boy 30 × 2 = 60 mm.", "Teknik Resim"],
+["G01 komutu ne yapar?", ["Yay çizer", "Hızlı konumlanır", "Keserek düz ilerler"], 2, "G01, verilen ilerleme hızıyla doğrusal kesme hareketidir.", "CNC"],
+["Basınç aynı kalırken piston çapı büyürse itme kuvveti ne olur?", ["Azalır", "Artar", "Değişmez"], 1, "F = P × A. Alan büyüdükçe kuvvet artar.", "Hidrolik ve Pnömatik"],
+["Ampermetre devreye nasıl bağlanır?", ["Seri", "Fark etmez", "Paralel"], 0, "Ölçülecek akım ampermetrenin içinden geçmelidir, bu yüzden seri bağlanır.", "Elektronik"],
+["Torna çalışırken neden eldiven takılmaz?", ["Ölçüyü bozar", "Parçayı kirletir", "Dönen parçaya kapılabilir"], 2, "Eldiven dönen parçaya dolanıp eli çekebilir. Bol kol, kolye ve açık uzun saç da aynı tehlikeyi taşır.", "İş Sağlığı ve Güvenliği"],
+["Eksen çizgisi nasıl çizilir?", ["İnce sürekli çizgi", "Kalın sürekli çizgi", "İnce noktalı kesik çizgi"], 2, "Eksenler ince, uzun çizgi ve noktadan oluşan çizgiyle gösterilir.", "Teknik Resim"],
+["M03 komutu ne yapar?", ["İş milini durdurur", "İş milini saat yönünde döndürür", "Soğutma sıvısını açar"], 1, "M03 saat yönü, M04 ters yön, M05 durdurmadır.", "CNC"],
+["1 bar kaç pascaldır?", ["100.000 Pa", "1.000 Pa", "10.000 Pa"], 0, "1 bar = 100.000 Pa = 10 N/cm².", "Hidrolik ve Pnömatik"],
+["Hangi eleman elektrik yükü depolar?", ["Diyot", "Direnç", "Kondansatör"], 2, "Kondansatör iki plakası arasında yük depolar.", "Elektronik"],
+["Elektrik panosu yanıyor. Hangi söndürücü uygundur?", ["Köpüklü", "Karbondioksitli (CO₂)", "Sulu"], 1, "Su ve köpük elektriği iletir. Güvenliyse önce enerjiyi kesin, kendinizi tehlikeye atmayın ve 112'yi arayın.", "İş Sağlığı ve Güvenliği"],
+["A4 kâğıdın ölçüsü nedir?", ["148 × 210 mm", "210 × 297 mm", "297 × 420 mm"], 1, "A4, 210 × 297 mm'dir. 297 × 420 mm A3, 148 × 210 mm A5'tir.", "Teknik Resim"],
+["Programın sonuna yazılan M30 ne yapar?", ["Programı bitirip başa döner", "Takımı değiştirir", "Programı bir süre bekletir"], 0, "M30 programı bitirir ve başa sarar.", "CNC"],
+["5/2 valf ne demektir?", ["5 konumlu, 2 yollu", "5 bar, 2 çıkışlı", "5 yollu, 2 konumlu"], 2, "İlk sayı yol, ikinci sayı konum sayısıdır.", "Hidrolik ve Pnömatik"],
+["230 V ile çalışan ısıtıcı 2 A çekiyor. Gücü kaç watt?", ["232 W", "460 W", "115 W"], 1, "P = V × I = 230 × 2 = 460 W.", "Elektronik"],
+["Türkiye'de acil çağrı numarası kaçtır?", ["112", "110", "155"], 0, "Ambulans, itfaiye ve polis için tek numara 112'dir.", "İş Sağlığı ve Güvenliği"],
+["Ölçü sayısının önündeki Ø işareti neyi gösterir?", ["Çapı", "Derinliği", "Yarıçapı"], 0, "Ø çap, R yarıçap işaretidir.", "Teknik Resim"],
+["Çap programlamalı tornada X40 takımı nereye götürür?", ["40 mm yarıçapa", "Alından 40 mm içeriye", "40 mm çapa"], 2, "Çap programlamada X değeri çaptır. Takım eksenden 20 mm uzaktadır.", "CNC"],
+["Şartlandırıcı basınçlı havaya ne yapar?", ["Isıtıp geri gönderir", "Filtreler ve basıncını ayarlar", "Sıkıştırıp depolar"], 1, "Şartlandırıcı havayı temizler ve basıncını ayarlar. Bazılarında yağlayıcı da bulunur.", "Hidrolik ve Pnömatik"],
+["İki adet 10 Ω direnci seri bağladık. Eşdeğer direnç?", ["20 Ω", "100 Ω", "5 Ω"], 0, "Seri bağlı dirençler toplanır: 10 + 10 = 20 Ω.", "Elektronik"],
+["Tezgâhtaki talaşı nasıl temizleriz?", ["Çalışırken bezle", "Çalışırken elle", "Tezgâhı durdurup kanca veya fırçayla"], 2, "Talaş jilet gibi keser, bez de dönen parçaya dolanır. Önce tezgâhı durdurun.", "İş Sağlığı ve Güvenliği"],
+["A3 kâğıdı ortadan ikiye katlarsak hangi boyutu elde ederiz?", ["A5", "A2", "A4"], 2, "Her A boyutu, bir öncekinin yarısıdır.", "Teknik Resim"],
+["G02 komutu hangi hareketi yapar?", ["Saat yönünün tersine yay", "Saat yönünde yay", "Hızlı düz hareket"], 1, "G02 saat yönünde, G03 saat yönünün tersine yay çizer.", "CNC"],
+["Tek etkili silindir genellikle nasıl geri döner?", ["Yay veya yük etkisiyle", "Elektrik motoruyla", "İkinci taraftan verilen havayla"], 0, "Hava tek taraftan verilir. Dönüşü yay ya da dış yük sağlar.", "Hidrolik ve Pnömatik"],
+["Sigorta devrede ne yapar?", ["Akımı depolar", "Gerilimi yükseltir", "Aşırı akımda devreyi keser"], 2, "Akım sınırı aşınca sigorta devreyi açar, kabloyu ve cihazı korur.", "Elektronik"],
+["Mavi zeminli yuvarlak işaret ne anlatır?", ["Uyarı", "Zorunluluk", "Yasak"], 1, "Mavi daire yapılması gerekeni gösterir, örneğin \"gözlük tak\".", "İş Sağlığı ve Güvenliği"],
+["İzometrik perspektifte eğik kenarlar yatayla kaç derece yapar?", ["60°", "30°", "45°"], 1, "İzometrik çizimde iki eğik eksen yatayla 30° açı yapar.", "Teknik Resim"],
+["Kesme hızı 100 m/dk, parça çapı 50 mm. Devir yaklaşık kaç?", ["637 dev/dk", "318 dev/dk", "2000 dev/dk"], 0, "n = 1000 × V / (π × d) = 100000 / 157 ≈ 637 dev/dk.", "CNC"],
+["Hidrolik devrede emniyet valfi ne işe yarar?", ["Yağın debisini artırır", "Yağı soğutur", "En yüksek basıncı sınırlar"], 2, "Basınç ayarlanan değere çıkınca valf açılır, yağı depoya gönderir.", "Hidrolik ve Pnömatik"],
+["BJT transistörün üç bacağı hangileridir?", ["Artı, eksi, toprak", "Baz, kolektör, emiter", "Anot, katot, geyt"], 1, "BJT'de baz akımı, kolektör akımını kontrol eder.", "Elektronik"],
+["Sarı zeminli üçgen işaret ne anlatır?", ["Uyarı", "Acil çıkış", "Yasak"], 0, "Sarı üçgen tehlikeye dikkat çeker, örneğin yüksek gerilim.", "İş Sağlığı ve Güvenliği"],
+["Birinci açı (Avrupa) yönteminde üst görünüş nereye çizilir?", ["Ön görünüşün altına", "Ön görünüşün üstüne", "Ön görünüşün soluna"], 0, "Birinci açı yönteminde üstten bakınca görülen, ön görünüşün altına çizilir.", "Teknik Resim"],
+["Tornada mm/devir ayarında F0.2 ne demek?", ["Her pasoda 0,2 mm derine in", "Dakikada 0,2 mm ilerle", "Her devirde 0,2 mm ilerle"], 2, "Mm/devir ayarında F, iş milinin bir turunda alınan yoldur.", "CNC"],
+["Silindirin hızını hangi elemanla ayarlarız?", ["Filtre", "Akış kontrol valfi", "Basınç göstergesi"], 1, "Hız debiye bağlıdır, debiyi akış kontrol (kısma) valfi ayarlar.", "Hidrolik ve Pnömatik"],
+["4,7 kΩ kaç ohm eder?", ["4700 Ω", "47.000 Ω", "470 Ω"], 0, "Kilo bin demektir: 4,7 × 1000 = 4700 Ω.", "Elektronik"],
+["Acil çıkış işaretleri hangi renktir?", ["Kırmızı zemin, beyaz şekil", "Sarı zemin, siyah şekil", "Yeşil zemin, beyaz şekil"], 2, "Yeşil güvenli yönü gösterir. Kırmızı zemin yangın ekipmanı içindir.", "İş Sağlığı ve Güvenliği"],
+["Kesit yüzeyindeki tarama çizgileri genellikle kaç derece eğik çizilir?", ["90°", "30°", "45°"], 2, "Tarama, ince sürekli çizgiyle ve genellikle 45° eğik yapılır.", "Teknik Resim"],
+["M08 komutu ne yapar?", ["İş milini durdurur", "Soğutma sıvısını açar", "Soğutma sıvısını kapatır"], 1, "M08 sıvıyı açar, M09 kapatır.", "CNC"],
+["6 bar basınç, 10 cm² piston alanı. Kuvvet kaç newton?", ["600 N", "6000 N", "60 N"], 0, "6 bar = 60 N/cm². 60 × 10 = 600 N (sürtünme hariç).", "Hidrolik ve Pnömatik"],
+["DEĞİL (NOT) kapısının girişine 1 verdik. Çıkış ne olur?", ["Belirsiz", "1", "0"], 2, "DEĞİL kapısı girişi tersine çevirir.", "Elektronik"],
+["Kulak koruyucu, günlük gürültü maruziyeti kaç dB(A)'ya ulaşınca zorunludur?", ["60 dB(A)", "85 dB(A)", "120 dB(A)"], 1, "80 dB(A)'yı aşınca koruyucu hazır bulundurulur, 85 dB(A)'ya ulaşınca takmak zorunludur.", "İş Sağlığı ve Güvenliği"],
+["Resimde M12 yazıyor. Bu ne demek?", ["12 mm uzunluğunda mil", "12 mm anma çaplı metrik vida", "12 dişli bir çark"], 1, "M metrik vidayı, 12 ise anma çapını (mm) gösterir.", "Teknik Resim"],
+["Tornada G96 ne işe yarar?", ["Kesme hızını sabit tutar", "Devri sabit tutar", "İlerlemeyi sabit tutar"], 0, "G96'da çap küçüldükçe devir artar, kesme hızı aynı kalır. Sabit devir G97'dir.", "CNC"],
+["Kompresörün görevi nedir?", ["Yağı filtrelemek", "Havayı kurutmak", "Havayı sıkıştırmak"], 2, "Kompresör ortam havasını sıkıştırıp basınçlı hava üretir.", "Hidrolik ve Pnömatik"],
+["Türkiye'de şebeke frekansı kaç Hz'dir?", ["60 Hz", "50 Hz", "100 Hz"], 1, "Türkiye ve Avrupa'da 50 Hz, ABD'de 60 Hz kullanılır.", "Elektronik"],
+["Tezgâhın bakımına başlamadan önce ne yapılır?", ["Enerji kesilir ve kilitlenir", "Devir düşürülür", "Kapağı açılıp çalıştırılır"], 0, "Kilitleme ve etiketleme, siz çalışırken başkasının tezgâhı açmasını önler.", "İş Sağlığı ve Güvenliği"],
+["20 ±0,1 ölçüsünde parça en fazla kaç mm olabilir?", ["20,1 mm", "20,2 mm", "19,9 mm"], 0, "Üst sınır 20 + 0,1 = 20,1 mm, alt sınır 19,9 mm'dir.", "Teknik Resim"],
+["Takım yarıçap telafisini hangi kod iptal eder?", ["G42", "G41", "G40"], 2, "G41 sol, G42 sağ telafi, G40 iptaldir.", "CNC"],
+["Çek valf akışkana nasıl davranır?", ["Basıncını yükseltir", "Tek yönde geçirir", "İki yönde de geçirir"], 1, "Çek valf bir yönde geçirir, ters yönde kapatır. Elektronikteki diyota benzer.", "Hidrolik ve Pnömatik"],
+["Direnç renk kodunda kırmızı hangi rakamdır?", ["2", "4", "1"], 0, "Siyah 0, kahverengi 1, kırmızı 2, turuncu 3, sarı 4.", "Elektronik"],
+["Arkadaşınızı elektrik çarptı, hâlâ kabloya temas ediyor. İlk ne yaparsınız?", ["Üzerine su dökerim", "Elinden tutup çekerim", "Elektriği keserim"], 2, "Dokunursanız sizi de çarpar. Önce elektriği kesin, sonra 112'yi arayın.", "İş Sağlığı ve Güvenliği"],
+["Resimdeki R8 ölçüsü neyi anlatır?", ["Çapı 8 mm olan deliği", "8 mm'lik pahı", "Yarıçapı 8 mm olan yayı"], 2, "R yarıçaptır. Bu yayın çapı 16 mm olurdu.", "Teknik Resim"],
+["Devir 1000 dev/dk, ilerleme 0,2 mm/dev. Dakikada kaç mm ilerleriz?", ["500 mm", "200 mm", "20 mm"], 1, "1000 × 0,2 = 200 mm/dk.", "CNC"],
+["Kapalı kaptaki sıvıya uygulanan basınç nasıl iletilir?", ["Her yöne eşit", "Yalnızca aşağıya", "Yalnızca kuvvet yönünde"], 0, "Bu, Pascal yasasıdır. Hidrolik sistemler bu ilkeyle çalışır.", "Hidrolik ve Pnömatik"],
+["Köprü diyot ne işe yarar?", ["DC'yi AC'ye çevirir", "AC gerilimi yükseltir", "AC'yi DC'ye doğrultur"], 2, "Dört diyot, alternatif akımın iki yarısını da aynı yöne çevirir.", "Elektronik"],
+["Kırmızı çerçeveli, üstü çizili yuvarlak işaret ne anlatır?", ["Zorunluluk", "Yasak", "İlk yardım"], 1, "Kırmızı daire ve çizgi, o davranışın yasak olduğunu gösterir.", "İş Sağlığı ve Güvenliği"],
+["Görünen kenarlar hangi çizgiyle çizilir?", ["İnce noktalı kesik çizgi", "Kalın sürekli çizgi", "İnce kesik çizgi"], 1, "Görünen çevre ve kenarlar kalın sürekli çizgiyle çizilir.", "Teknik Resim"],
+["G28 komutu takımı nereye gönderir?", ["Referans noktasına", "Bir önceki noktaya", "Parçanın sıfır noktasına"], 0, "G28 ekseni tezgâhın referans noktasına götürür.", "CNC"],
+["Debi neyi anlatır?", ["Birim alana düşen kuvveti", "Akışkanın sıcaklığını", "Birim zamanda geçen hacmi"], 2, "Debi örneğin litre/dakika ile ölçülür. Birim alana düşen kuvvet basınçtır.", "Hidrolik ve Pnömatik"],
+["Onluk 10 sayısı ikilik sistemde nasıl yazılır?", ["1100", "1010", "1001"], 1, "8 + 0 + 2 + 0 = 10, yani 1010.", "Elektronik"],
+["Taşlama yaparken gözü en iyi ne korur?", ["Koruyucu gözlük veya siperlik", "Güneş gözlüğü", "Numaralı gözlük"], 0, "Taşlamada kıvılcım ve parçacık fırlar. Sıradan gözlük darbeye dayanıklı değildir.", "İş Sağlığı ve Güvenliği"]];
+// Günün sorusu herkeste aynıdır ve konu konu değil karışık sırayla gelir. Sonrakiler görülmemişlerden rastgele seçilir
+const kar=(l,rn=Math.random)=>{l=[...l];for(let i=l.length-1;i>0;i--){const j=Math.floor(rn()*(i+1));[l[i],l[j]]=[l[j],l[i]]}return l};
+const gn=Math.floor(U(iso())/864e5);let th=Math.floor(gn/W.length)+77;const sira=kar(W.keys(),()=>(th=(th*16807)%2147483647)/2147483647);
+let gor=(get('eob-soru')||[]).filter(i=>W[i]),qi=sira[gn%W.length],qs=[];
+const sec=()=>{let l=[...W.keys()].filter(i=>!gor.includes(i)&&i!==qi);if(!l.length){gor=[];l=[...W.keys()].filter(i=>i!==qi)}return l[Math.floor(Math.random()*l.length)]};
+if(gor.includes(qi))qi=sec();
+const ask=()=>{const q=W[qi];qs=kar(q[1].keys());$('#qk').textContent=q[4];$('#qq').textContent=q[0];$('#qf').textContent='';$('#qo').innerHTML=qs.map((o,i)=>`<button id="q-${i}" data-i="${o}">${q[1][o]}</button>`).join('')};
+$('#qo').onclick=e=>{const i=e.target.dataset.i,q=W[qi];if(i===undefined||$('#qo .ok'))return;const ok=+i===q[2];if(!ok)e.target.className='no';$('#q-'+qs.indexOf(q[2])).className='ok';$('#qf').textContent=(ok?'Doğru! ':'Olmadı ama artık biliyorsunuz. ')+q[3];if(!gor.includes(qi)){gor.push(qi);put('eob-soru',gor)}if(ok)party()};
+$('#qn').onclick=()=>{if(!gor.includes(qi))gor.push(qi);qi=sec();ask()};
 // Projeler ve etkinlikler (yeniden eskiye): [YYYY-MM, tür, başlık, açıklama, bölüm sitesindeki sayfa, video]
 const N=[['2026-12','Proje','İnsansız Deniz Aracı Simülatörü','Rüzgârı, akıntıyı ve sensör gürültüsünü ayarlayın, hazır otopilotu deneyin ya da kendinizinkini yazın.','insansiz-deniz-araci-simulatoru-yayinda','https://www.youtube.com/shorts/K2R2zrFeVaM'],
 ['2026-06','Proje','Dört öğrenci projesine TÜBİTAK 2209-A desteği','2024 çağrısından üç, 2025 çağrısından bir proje destek aldı.','AGF'],

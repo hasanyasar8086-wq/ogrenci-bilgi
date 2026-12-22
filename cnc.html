@@ -51,6 +51,7 @@ details{margin-top:14px;border-top:1px solid #2b5088;padding-top:8px}summary{cur
 <p class="m">Kurallar: Parça 50 mm çapında. Bir pasoda yarıçaptan en çok 6 mm alınır (çapta 12 mm). Z-64'ten sonrası aynadır.</p></details>
 <p><a href="devre.html">Robot Yaşar'ın öbür oyunu: devre kur</a></p>
 <p class="uy"><b>Bu bir oyun.</b> Gerçek tezgâhın takım, devir ve bağlama kuralları burada sadeleştirildi. Buradaki programı hocanız onaylamadan gerçek tezgâhta çalıştırmayın.</p>
+<p class="m">Ziyaret sayısı kimlik bilgisi toplanmadan ölçülür.</p>
 </div>
 <script src="belge.js"></script>
 <script>
@@ -120,7 +121,7 @@ const ac=(i,k)=>{bo=i;ip=0;put('cnc-bolum',i);const b=B[i];$('#ad').textContent=
 const son=(r)=>{const f=fark(P,B[bo]);mil=false;ciz();$('#cal').textContent='Çalıştır';kod.readOnly=false;
  if(f.az>.2)return de(`Fazla kestin, en çok ${f.az.toFixed(1).replace('.',',')} mm içeri girmişsin. Bu parça hurda, baştan alalım.`,'k');
  if(f.fz>.2)return de(`Takım sağlam ama parça bitmedi. Bazı yerlerde yarıçapta ${f.fz.toFixed(1).replace('.',',')} mm fazlalık var.`);
- bit[bo]=1;put('cnc-biten',bit);lv();const h=B.every((_,i)=>bit[i]);de((h?'Beş parçanın beşi de tamam! Aşağıdan belgeni al, usta.':'Ölçüsünde! '+(bo<4?`Sırada ${bo+2}. parça var.`:'Atladığın bölümlere de bak.'))+(r?'':' Bir de sonuna M30 yazmayı unutma.'),'i');parti()};
+ if(!bit[bo])window.olay?.('cnc-bolum-'+(bo+1)+'-bitti');bit[bo]=1;put('cnc-biten',bit);lv();const h=B.every((_,i)=>bit[i]);de((h?'Beş parçanın beşi de tamam! Aşağıdan belgeni al, usta.':'Ölçüsünde! '+(bo<4?`Sırada ${bo+2}. parça var.`:'Atladığın bölümlere de bak.'))+(r?'':' Bir de sonuna M30 yazmayı unutma.'),'i');parti()};
 const parti=()=>{if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;for(let i=0;i<40;i++){const e=document.createElement('i');e.style.cssText=`position:fixed;z-index:9;width:9px;height:14px;pointer-events:none;left:${40+Math.random()*20}vw;top:50vh;background:${['#ff7d47','#ffb08d','#8ff0ff','#fff'][i%4]}`;document.body.append(e);e.animate([{transform:'none',opacity:1},{transform:`translate(${(Math.random()-.5)*80}vw,${-20-Math.random()*30}vh) rotate(500deg)`,opacity:1,offset:.5},{transform:`translate(${(Math.random()-.5)*90}vw,50vh) rotate(1100deg)`,opacity:0}],{duration:1700,easing:'ease-out'}).onfinish=()=>e.remove()}};
 const kos=()=>{sif();const no=cal;let pr,hat=null;try{pr=oku(kod.value)}catch(e){if(!e.m)throw e;hat=e;pr={mv:e.mv,son:false}}
  if(!pr.mv.length&&!hat){de('Program boş. Bir G00 ya da G01 satırı yaz.');return}
@@ -145,4 +146,5 @@ new ResizeObserver(ciz).observe(cv.parentElement);
 window.dene=(i,t)=>{const p=new Float64Array(N).fill(R0);let q;try{q=oku(t)}catch(e){return e.m}for(const m of q.mv)for(const[z,r]of nok(m)){const u=kes(p,m,z,r);if(typeof u==='string'&&u)return`${m.i+1}: ${u}`}const f=fark(p,B[i]);return f.az>.2?'fazla '+f.az.toFixed(2):f.fz>.2?'eksik '+f.fz.toFixed(2):'TAMAM'};window.B_=B;
 ac(bo);
 }
-</script></body></html>
+</script><script src="sayac.js"></script>
+</body></html>

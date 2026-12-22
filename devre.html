@@ -47,6 +47,7 @@ details{margin-top:14px;border-top:1px solid #2b5088;padding-top:8px}summary{cur
 <p>Direnç hesabı: <b>R = (pil gerilimi - LED gerilimi) / akım</b>. Örnek: (9 - 2) / 0,015 = 467 Ω, en yakını 470 Ω.</p></details>
 <p><a href="cnc.html">Robot Yaşar'ın öbür oyunu: parça işlet</a></p>
 <p class="uy"><b>Bu bir oyun.</b> Gerçek devreyi pille ve düşük gerilimle kurun. Şebeke gerilimine (230 V) bağlı hiçbir şeyi hocanız olmadan açmayın, ellemeyin.</p>
+<p class="m">Ziyaret sayısı kimlik bilgisi toplanmadan ölçülür.</p>
 </div>
 <script src="belge.js"></script>
 <script>
@@ -103,7 +104,7 @@ const sina=(p,t,b)=>{const ad=[];const m=b.t((d,e)=>{const q=yorum(p,t,d);ad.pus
 const guc=()=>{kapat();const b=B[bo];if(!tel.length){de('Henüz kablo yok. Bir uca dokun, sonra öbürüne.');return}const n=no,{m,ad}=sina(b.p,tel,b);sec=null;$('#cal').disabled=true;const r=s.getBoundingClientRect();if(r.top<0||r.bottom>innerHeight)s.scrollIntoView({block:'start',behavior:'smooth'});let i=0;
  const g=()=>{if(n!==no)return;gos=ad[i++];ciz();const l=Object.entries(gos.L).filter(x=>x[1]>.05).map(([k,v])=>`${k.replace('L','')}. LED ${v>=10?Math.round(v):v.toFixed(1).replace('.',',')} mA`).join(', ');$('#olc').textContent=(gos.e?gos.e+'. ':'')+(l?'Akım: '+l:gos.kisa?'Pil akımı çok yüksek':'Akım geçmiyor');
   if(gos.pat)patla(b.p[gos.pat]);if(i<ad.length){if(gos.e)de(gos.e+'...');setTimeout(g,1100);return}
-  setTimeout(()=>{if(n!==no)return;$('#cal').disabled=false;if(m)return de(m,'k');{const t=a=>Object.values(a.L).reduce((x,y)=>x+y,0);gos=ad.reduce((a,b)=>Object.keys(b.L).length>Object.keys(a.L).length||Object.keys(b.L).length===Object.keys(a.L).length&&t(b)>t(a)?b:a);ciz();$('#olc').textContent='Akım: '+Object.entries(gos.L).map(([k,v])=>`${k.replace('L','')}. LED ${Math.round(v)} mA`).join(', ')}bit[bo]=1;put('dev-biten',bit);lv();de(B.every((_,j)=>bit[j])?'Beş devrenin beşi de tamam! Belgeni al, usta.':bo<4?`Işıl ışıl! Sırada ${bo+2}. devre var.`:'Işıl ışıl! Atladığın bölümlere de bak.','i');uc_(40,innerWidth/2,innerHeight/2,['#ff7d47','#ffb08d','#8ff0ff','#fff'])},ad.length>1?700:200)};g()};
+  setTimeout(()=>{if(n!==no)return;$('#cal').disabled=false;if(m)return de(m,'k');{const t=a=>Object.values(a.L).reduce((x,y)=>x+y,0);gos=ad.reduce((a,b)=>Object.keys(b.L).length>Object.keys(a.L).length||Object.keys(b.L).length===Object.keys(a.L).length&&t(b)>t(a)?b:a);ciz();$('#olc').textContent='Akım: '+Object.entries(gos.L).map(([k,v])=>`${k.replace('L','')}. LED ${Math.round(v)} mA`).join(', ')}if(!bit[bo])window.olay?.('devre-bolum-'+(bo+1)+'-bitti');bit[bo]=1;put('dev-biten',bit);lv();de(B.every((_,j)=>bit[j])?'Beş devrenin beşi de tamam! Belgeni al, usta.':bo<4?`Işıl ışıl! Sırada ${bo+2}. devre var.`:'Işıl ışıl! Atladığın bölümlere de bak.','i');uc_(40,innerWidth/2,innerHeight/2,['#ff7d47','#ffb08d','#8ff0ff','#fff'])},ad.length>1?700:200)};g()};
 const uc_=(n,x,y,c)=>{if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;for(let i=0;i<n;i++){const e=document.createElement('i');e.style.cssText=`position:fixed;z-index:9;width:9px;height:9px;border-radius:2px;pointer-events:none;left:${x}px;top:${y}px;background:${c[i%c.length]}`;document.body.append(e);const a=Math.random()*6.3,r=60+Math.random()*190;e.animate([{transform:'none',opacity:1},{transform:`translate(${Math.cos(a)*r}px,${Math.sin(a)*r}px) rotate(400deg)`,opacity:0}],{duration:900+Math.random()*700,easing:'ease-out'}).onfinish=()=>e.remove()}};
 const patla=p=>{const m=s.getScreenCTM();if(m)uc_(26,m.a*p[1]+m.e,m.d*p[2]+m.f,['#ff3b30','#ffc94d','#2b2b2b'])};
 // Dokunma: uçtan uca sürükle ya da iki kez dokun
@@ -121,4 +122,5 @@ $('#bel').onclick=()=>belge('Robot Yaşar onaylı devre ustası','beş devreyi L
 window.dene=(i,t)=>{const r=sina(B[i].p,t,B[i]);return(r.m||'TAMAM')+' | '+r.ad.map(a=>Object.values(a.L).map(v=>v.toFixed(1)).join('/')).join(' ; ')};window.B_=B;
 ac(bo);
 }
-</script></body></html>
+</script><script src="sayac.js"></script>
+</body></html>

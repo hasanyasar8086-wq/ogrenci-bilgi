@@ -1,4 +1,3 @@
-json
 {
   "permissions": {
     "allow": ["WebFetch(domain:eob.aksaray.edu.tr)"]

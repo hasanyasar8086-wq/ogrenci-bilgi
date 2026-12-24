@@ -66,7 +66,7 @@ nav a{flex:none;padding:14px 12px;font-weight:600;text-decoration:none}nav a:hov
 <p>Açılmazsa metni kopyalayıp şu adrese gönderin: <span id="f-ad2">hasan.yasar@aksaray.edu.tr</span></p></form>
 <p class="nn" id="sec">Sınavlarınızı, derslerinizi ve çalışma sorularını görmek için sınıfınızı seçin.</p>
 <div id="cls" role="group" aria-label="Sınıfınızı seçin"></div>
-<div id="next" aria-live="polite"></div><button type="button" id="bcal" hidden></button>
+<div id="next" aria-live="polite"></div><div id="bcal" role="group" aria-label="Sınava çalış, ders seçin" hidden></div>
 <p class="m" id="sk"></p><div id="vr"><button id="volt" aria-label="Robot Yaşar'a dokun, yeni bir söz söylesin"><svg viewBox="0 0 120 130" aria-hidden="true">
 <g class="arm"><path d="M100 88q14-6 12-26" fill="none" stroke="#8fa9c9" stroke-width="8" stroke-linecap="round"/><circle cx="112" cy="58" r="8" fill="#ffb08d"/></g>
 <path d="M20 88q-12 8-10 22" fill="none" stroke="#8fa9c9" stroke-width="8" stroke-linecap="round"/><circle cx="10" cy="112" r="8" fill="#ffb08d"/>
@@ -103,7 +103,7 @@ table{width:100%;border-collapse:collapse;font-size:16px}th,td{text-align:left;p
 <style>#calis[hidden],#ncal[hidden]{display:none}@media(max-width:700px){nav a:has(~#ncal:not([hidden]))[href="#soru"]{display:none}}
 #kd{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:8px;margin:14px 0 20px}
 #kd button{background:var(--soft);color:var(--ink);border:0;padding:10px 14px;text-align:left}#kd small{display:block;font-weight:400}#kd button[aria-pressed=true]{background:var(--head);color:#fff}#kd [aria-pressed=true] small{color:#c5d4e8}
-#bcal{display:block;width:100%;max-width:560px;margin-top:18px;background:#ffb08d;color:#12305a;border:0;padding:12px 18px;font-size:19px}#bcal small{display:block;color:inherit;font-weight:500}#bcal[hidden]{display:none}#kh{background:var(--bg);color:var(--ink);border:1px solid var(--line);padding:8px 18px;margin:4px 0 10px}#kh[hidden]{display:none}#kl{max-width:760px}.ks{padding:18px 0;border-top:1px solid var(--line)}.ks>p{font-size:19px;font-weight:600;line-height:1.35;margin:0}
+#bcal{max-width:760px;margin-top:18px;background:#ffb08d;color:#12305a;border-radius:10px;padding:14px}#bcal>b{font-size:21px;line-height:1.2}#bcal p{margin:0 0 10px}#bcal div{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:8px}#bcal button{background:#12305a;color:#fff;border:0;padding:9px 12px;text-align:left}#bcal small{display:block;color:#c5d4e8;font-weight:400}#bcal[hidden]{display:none}#kh{background:var(--bg);color:var(--ink);border:1px solid var(--line);padding:8px 18px;margin:4px 0 10px}#kh[hidden]{display:none}#kl{max-width:760px}.ks{padding:18px 0;border-top:1px solid var(--line)}.ks>p{font-size:19px;font-weight:600;line-height:1.35;margin:0}
 .ks details{margin-top:6px}.ks summary{display:inline-flex;color:var(--acc);font-weight:600}.ks details>summary::after,.ks details[open]>summary::after{content:none}.ks details[open]>summary{margin:0}
 .kc{background:var(--soft);border-radius:10px;padding:12px 16px}.kc p{margin:4px 0}.kc p:last-child{font-weight:700}
 .ks label{display:flex;align-items:center;gap:10px;min-height:46px;cursor:pointer;width:max-content}.ks input{width:24px;height:24px;margin:0;accent-color:var(--acc)}</style>
@@ -272,12 +272,12 @@ for(const[k,v]of Object.entries({
 let cd='',hep=0;const cz=get('eob-calis')||{};
 const calis=()=>{const l=cur?C[cur].e.filter(e=>CS[e[3]]):[];$('#calis').hidden=$('#ncal').hidden=$('#bcal').hidden=!l.length;if(!l.length)return;
  if(!l.some(e=>e[3]===cd))cd=(l.find(e=>Date.parse(`${e[0]}T${e[1]}+03:00`)>Date.now())||l[0])[3];
- {const n=C[cur].e.find(e=>Date.parse(`${e[0]}T${e[1]}+03:00`)>Date.now()),k=n&&CS[n[3]];$('#bcal').dataset.d=k?n[3]:'';$('#bcal').innerHTML=k?`Bu sınava çalış<small>${CS[n[3]].length} soru, çözümleriyle</small>`:`Sınava çalış<small>${l.length>1?l.length+' ders':l[0][3]}, çözümlü sorular</small>`}
+ $('#bcal').innerHTML=`<b>Sınava çalış</b><p>Dersini seç, çözümlü soruları aç.</p><div>${l.map(e=>`<button type="button" data-d="${e[3]}">${e[3]}<small>${CS[e[3]].length} soru</small></button>`).join('')}</div>`;
  $('#kd').innerHTML=l.map((e,i)=>`<button type="button" id="k-${i}" data-d="${e[3]}" aria-pressed="${e[3]===cd}">${e[3]}<small>Sınavı ${fd(e[0],{day:'numeric',month:'long'})}, ${e[1]}</small></button>`).join('');
  $('#kl').innerHTML=CS[cd].slice(0,hep?99:5).map((q,i)=>`<div class="ks"><p>${i+1}. ${q[0]}</p><details><summary>Çözümü göster</summary><div class="kc">${q[1].map(x=>`<p>${x}</p>`).join('')}</div></details><label><input type="checkbox" data-q="${i}" ${cz[cd]?.[i]?'checked':''}>Bunu çözdüm</label></div>`).join('');$('#kh').hidden=hep||CS[cd].length<6;$('#kh').textContent=`Kalan ${CS[cd].length-5} soruyu göster`;say2()};
 $('#kh').onclick=()=>{hep=1;calis();$('#kl .ks:nth-child(6) summary').focus()};
 const say2=()=>{const n=CS[cd].filter((_,i)=>cz[cd]?.[i]).length,t=CS[cd].length;$('#kn').textContent=n===t?`${t} sorunun hepsi tamam.`:n?`${t} sorudan ${n} tanesini çözdünüz.`:`${cd} için ${t} soru var.`};
-$('#bcal').onclick=()=>{const d=$('#bcal').dataset.d;if(d&&d!==cd){cd=d;hep=0}calis();$('#calis').scrollIntoView()};
+$('#bcal').onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.d!==cd){cd=b.dataset.d;hep=0}calis();$('#calis').scrollIntoView()};
 $('#kd').onclick=e=>{const b=e.target.closest('button');if(b){cd=b.dataset.d;hep=0;calis();$('#'+b.id).focus()}};
 $('#kl').onchange=e=>{(cz[cd]??={})[e.target.dataset.q]=e.target.checked;put('eob-calis',cz);say2()};
 $('#cls').onclick=e=>{const k=e.target.dataset.k;if(k){cur=k;put('eob-sinif',k);draw();say();cevap();calis();$('#c-'+k).focus()}};

@@ -9,5 +9,5 @@ if(location.hostname==='hasanyasar8086-wq.github.io'){
 }
 // Düğmeler: [seçici, olay adı]
 const D=[['#c-m1','sinif-mekatronik-1'],['#c-m2','sinif-mekatronik-2'],['#c-e1','sinif-elektronik-1'],['#c-e2','sinif-elektronik-2'],['#fikir,#f-alt','fikir-formu-ac'],['#f-ma,#f-gm,#f-ko','fikir-gonder-dugmesi'],['#ics','takvime-ekle'],['#bcal button,#ncal','sinava-calis-ac'],['.ks summary','cozum-ac'],['#cvl a','cevap-anahtari-ac'],['#qo button','soru-cevapla'],['#cal',ad+'-calistir'],['#bel',ad+'-belge-ac'],['dialog a[download]',ad+'-belge-indir'],['#b-py',ad+'-belge-paylas']];
-addEventListener('click',e=>{const t=e.target.closest?.('a,button');if(!t)return;const d=D.find(x=>t.matches(x[0]));if(d)olay(d[1])},true);
+addEventListener('click',e=>{const t=e.target.closest?.('a,button,summary');if(!t)return;const d=D.find(x=>t.matches(x[0]));if(d)olay(d[1])},true);
 }

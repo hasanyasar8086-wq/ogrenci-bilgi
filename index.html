@@ -446,7 +446,7 @@ $('#pl').innerHTML=N.map(n=>`<article data-k="${n[1]}"><span class="k">${n[1]}, 
 const pshow=()=>{let c=0;$$('#pl article').forEach(a=>{const m=pk==='Tümü'||a.dataset.k===pk;a.hidden=!m||(pk==='Tümü'&&!all&&c>=6);if(m)c++});$$('#pf button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.k===pk));$('#pm').hidden=pk!=='Tümü'||all||c<=6};
 $('#pf').onclick=e=>{if(e.target.dataset.k){pk=e.target.dataset.k;pshow()}};$('#pm').onclick=()=>{all=true;pshow()};
 // Fikir formu: metni e-postaya hazırlar, sayfa hiçbir yere kayıt göndermez
-// Cevap anahtarları: sınav tarihinin dönem klasöründe dersin koduyla PDF varsa (MKT-121.pdf) ve sınavın üstünden 2 saat geçtiyse görünür
+// Cevap anahtarları: sınav tarihinin dönem klasöründe dersin koduyla PDF varsa (MKT-121.pdf) ve sınavın üstünden 1 saat geçtiyse görünür
 const cvm={},CV=t=>'cevap/'+(t<'2027-01-10'?'guz-final':t<'2027-02-01'?'guz-butunleme':t<'2027-04-15'?'bahar-vize':t<'2027-06-08'?'bahar-final':'bahar-butunleme')+'/';
 const kod=k=>k.replace(/İ/g,'I').split(' ');
 const bul=(k,t)=>cvm[CV(t)+k]??=(async()=>{for(const j of['-','','_'])try{const u=CV(t)+kod(k).join(j)+'.pdf';if((await fetch(u,{method:'HEAD',cache:'no-cache'})).ok)return u}catch(e){}return ''})();

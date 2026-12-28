@@ -450,7 +450,7 @@ $('#pf').onclick=e=>{if(e.target.dataset.k){pk=e.target.dataset.k;pshow()}};$('#
 const cvm={},CV=t=>'cevap/'+(t<'2027-01-10'?'guz-final':t<'2027-02-01'?'guz-butunleme':t<'2027-04-15'?'bahar-vize':t<'2027-06-08'?'bahar-final':'bahar-butunleme')+'/';
 const kod=k=>k.replace(/İ/g,'I').split(' ');
 const bul=(k,t)=>cvm[CV(t)+k]??=(async()=>{for(const j of['-','','_'])try{const u=CV(t)+kod(k).join(j)+'.pdf';if((await fetch(u,{method:'HEAD',cache:'no-cache'})).ok)return u}catch(e){}return ''})();
-const cevap=async()=>{if(!cur)return;const k=cur,l=C[k].e.filter(e=>Date.now()>Date.parse(`${e[0]}T${e[1]}+03:00`)+72e5),u=await Promise.all(l.map(e=>bul(e[2],e[0])));if(k!==cur)return;
+const cevap=async()=>{if(!cur)return;const k=cur,l=C[k].e.filter(e=>Date.now()>Date.parse(`${e[0]}T${e[1]}+03:00`)+36e5),u=await Promise.all(l.map(e=>bul(e[2],e[0])));if(k!==cur)return;
  const v=l.map((e,i)=>[e,u[i]]).filter(x=>x[1]);$('#cevap').hidden=$('#ncev').hidden=!v.length;
  $('#cvl').innerHTML=v.map(([e,y])=>`<a href="${y}" target="_blank" rel="noopener"><b>${e[3]}</b><small>${e[2]}, ${e[4]}</small><span>PDF'i aç</span></a>`).join('')};
 // Takvim dosyası: kalan sınavlar, bir gün önce hatırlatma
